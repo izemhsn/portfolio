@@ -452,7 +452,9 @@ function replay(el, cls, until) {
   const trackSum = screen.querySelector('.lb-track-sum');
   const steps = [...screen.querySelectorAll('.lb-steps li')];
   const last = screen.querySelector('.lb-last');
-  if (!menu || !track || !orderBtn || !again || !trackId || !trackNow || !trackSum || !last || steps.length !== 3) return;
+  const lines = screen.querySelector('.lb-lines');
+  const modeGroup = screen.querySelector('.lb-mode');
+  if (!menu || !track || !orderBtn || !again || !trackId || !trackNow || !trackSum || !last || !lines || !modeGroup || steps.length !== 3) return;
 
   const PRICES = new Map(adds.map((b) => [b.dataset.name, Number(b.dataset.price)]));
   const money = (n) => n.toFixed(2);
@@ -465,7 +467,21 @@ function replay(el, cls, until) {
   const count = () => [...order.values()].reduce((a, b) => a + b, 0);
   const total = () => [...order].reduce((sum, [name, qty]) => sum + qty * PRICES.get(name), 0);
 
+  // The cart panel lists each dish with its quantity and line total.
+  function renderLines() {
+    lines.replaceChildren(...[...order].map(([name, qty]) => {
+      const li = document.createElement('li');
+      const label = document.createElement('span');
+      const price = document.createElement('span');
+      label.textContent = `${qty} × ${name}`;
+      price.textContent = money(qty * PRICES.get(name));
+      li.append(label, price);
+      return li;
+    }));
+  }
+
   function renderButton(animate) {
+    renderLines();
     const n = count();
     orderBtn.textContent = n ? `Order · ${n} item${n === 1 ? '' : 's'} · ${money(total())}` : 'Add a dish to order';
     orderBtn.setAttribute('aria-disabled', String(!n));
@@ -505,6 +521,7 @@ function replay(el, cls, until) {
     trackId.textContent = `Order #${id}`;
     trackSum.textContent = `${count()} item${count() === 1 ? '' : 's'} · ${money(total())} · ${mode === 'pickup' ? 'Pickup' : 'Delivery'}`;
     menu.hidden = true;
+    modeGroup.hidden = true;
     track.hidden = false;
     again.focus();
     setStep(0);
@@ -524,6 +541,7 @@ function replay(el, cls, until) {
     renderButton(false);
     track.hidden = true;
     menu.hidden = false;
+    modeGroup.hidden = false;
     adds[0].focus();
     status.textContent = 'New order. The cart is empty.';
   });

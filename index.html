@@ -320,26 +320,31 @@
         <!-- 4. LocalBee ordering: a working demo, add dishes, order, then follow the order -->
         <article class="project project--live" aria-labelledby="p-lbapp">
           <div class="project-visual project-visual--lbapp">
-            <div class="lb-copy">
-              <small aria-hidden="true">Delivery and pickup</small>
-              <strong aria-hidden="true">Order in.<br>Track it.</strong>
-              <span>Online ordering restaurants run on their own site. <span class="demo-hint">Add dishes, then order to follow it live.</span></span>
-            </div>
-            <div class="lb-phone">
+            <div class="lb-frame">
+              <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><b>LocalBee</b></div>
               <section class="lb-screen" aria-label="LocalBee ordering demo">
-                <p class="lb-top" aria-hidden="true"><b>LocalBee</b><span>Pizza Nova</span></p>
-                <div class="lb-menu">
+                <div class="lb-top">
+                  <p aria-hidden="true"><b>Pizza Nova</b><span>Pizza, tagines and salads</span></p>
                   <div class="lb-mode" role="group" aria-label="Order type">
                     <button type="button" aria-pressed="true" data-mode="delivery">Delivery</button>
                     <button type="button" aria-pressed="false" data-mode="pickup">Pickup</button>
                   </div>
+                </div>
+                <div class="lb-menu">
                   <ul class="lb-items" role="list">
                     <li><span><b>Margherita</b><small>8.90</small></span><button type="button" data-name="Margherita" data-price="8.90" aria-label="Add Margherita">+</button></li>
                     <li><span><b>Chicken tagine</b><small>12.90</small></span><button type="button" data-name="Chicken tagine" data-price="12.90" aria-label="Add Chicken tagine">+</button></li>
                     <li><span><b>Caesar salad</b><small>7.50</small></span><button type="button" data-name="Caesar salad" data-price="7.50" aria-label="Add Caesar salad">+</button></li>
                     <li><span><b>Mint tea</b><small>2.50</small></span><button type="button" data-name="Mint tea" data-price="2.50" aria-label="Add Mint tea">+</button></li>
                   </ul>
-                  <button type="button" class="lb-order">Order · 2 items · 21.80</button>
+                  <div class="lb-cart">
+                    <small>Your order</small>
+                    <ul class="lb-lines" role="list">
+                      <li><span>1 × Margherita</span><span>8.90</span></li>
+                      <li><span>1 × Chicken tagine</span><span>12.90</span></li>
+                    </ul>
+                    <button type="button" class="lb-order">Order · 2 items · 21.80</button>
+                  </div>
                 </div>
                 <div class="lb-track" hidden>
                   <small class="lb-track-id">Order #5120</small>
@@ -354,6 +359,7 @@
                 </div>
               </section>
             </div>
+            <p class="demo-hint">A small working copy of the ordering page. Add dishes, then order to follow it live.</p>
             <p class="sr-only lb-status" aria-live="polite"></p>
           </div>
           <div class="project-info">

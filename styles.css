@@ -319,7 +319,7 @@ a.project-visual:hover .view-project, a.project-visual:focus-visible .view-proje
 .project-info span { font: 11px var(--font-mono); }
 
 /* Mock frames tilt slightly and settle on hover. */
-.browser-frame, .cashier-frame, .price-phone, .phone, .xtremio-frame, .shot-frame, .lb-phone, .pb-frame {
+.browser-frame, .cashier-frame, .price-phone, .phone, .xtremio-frame, .shot-frame, .lb-frame, .pb-frame {
   transition: transform 600ms var(--ease);
 }
 
@@ -674,22 +674,26 @@ a.project-visual:hover .view-project, a.project-visual:focus-visible .view-proje
 .project-visual--localbee .web-frame { box-shadow: 0 35px 80px rgba(90, 60, 0, .25); transform: rotate(-2deg); }
 
 /* LocalBee ordering (live: add dishes, order, then follow the order) */
-.project-visual--lbapp { grid-template-columns: 1.15fr 1fr; gap: 6%; background: var(--honey); }
-.lb-copy { display: flex; flex-direction: column; align-items: start; justify-self: start; }
-.lb-copy small { font: clamp(7px, .8vw, 11px) var(--font-mono); text-transform: uppercase; }
-.lb-copy strong { margin: 10% 0; font-size: clamp(30px, 6vw, 92px); font-weight: 500; line-height: .9; letter-spacing: -.06em; }
-.lb-copy > span { font-size: clamp(11px, 1.3vw, 20px); }
-.lb-copy .demo-hint { display: block; max-width: 22em; margin-top: .9em; }
-.lb-phone { width: clamp(180px, 22vw, 290px); aspect-ratio: .56; padding: 4%; border-radius: 12% / 6%; background: #111; box-shadow: 0 35px 80px rgba(90, 60, 0, .3); transform: rotate(-4deg); }
-.project-visual--lbapp:hover .lb-phone { transform: rotate(0) scale(1.02); }
-.lb-screen { display: flex; flex-direction: column; height: 100%; padding: 8% 7%; overflow: hidden; border-radius: 9% / 4.5%; color: #161616; background: #f7f5ee; font-size: clamp(9px, .85vw, 13px); }
+/* A desktop browser window: menu on the left, the cart on the right. */
+.project-visual--lbapp { gap: 22px; align-content: center; background: var(--honey); }
+.project-visual--lbapp > .demo-hint { width: 86%; }
+.lb-frame { width: 86%; color: #161616; background: #f7f5ee; box-shadow: 0 35px 80px rgba(90, 60, 0, .3); transform: rotate(-1.5deg); }
+.project-visual--lbapp:hover .lb-frame { transform: rotate(0) scale(1.02); }
+.lb-screen { display: flex; flex-direction: column; min-height: clamp(250px, 30vw, 440px); padding: clamp(12px, 2.4vw, 36px); font-size: clamp(9px, .85vw, 13px); }
 .lb-screen :focus-visible { outline-color: #161616; outline-offset: 2px; }
-.lb-top { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 7%; }
-.lb-top b { font: 600 clamp(12px, 1.25vw, 18px) var(--font-sans); letter-spacing: -.02em; }
+.lb-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; padding-bottom: clamp(10px, 1.8vw, 26px); border-bottom: 1px solid #dcd9cf; }
+.lb-top p { display: flex; flex-direction: column; gap: 3px; }
+.lb-top b { font: 600 clamp(14px, 1.5vw, 22px)/1.1 var(--font-sans); letter-spacing: -.02em; }
 .lb-top span { color: #55554f; font: clamp(8px, .7vw, 10px) var(--font-mono); text-transform: uppercase; }
 .lb-menu, .lb-track { display: flex; flex: 1; flex-direction: column; }
-.lb-menu[hidden], .lb-track[hidden] { display: none; }
-.lb-mode { display: flex; gap: 2px; padding: 2px; border: 1px solid #161616; border-radius: 999px; }
+.lb-menu { display: grid; grid-template-columns: 1.5fr 1fr; align-items: start; gap: clamp(12px, 2.4vw, 36px); padding-top: clamp(10px, 1.8vw, 26px); }
+.lb-menu[hidden], .lb-track[hidden], .lb-mode[hidden] { display: none; }
+.lb-cart { display: flex; flex-direction: column; align-self: stretch; padding: clamp(10px, 1.4vw, 20px); border-radius: 8px; background: #ece9df; }
+.lb-cart > small { color: #55554f; font: clamp(8px, .7vw, 10px) var(--font-mono); text-transform: uppercase; }
+.lb-lines { display: flex; flex-direction: column; gap: .6em; margin: 1em 0 1.4em; font: clamp(8px, .75vw, 11px) var(--font-mono); }
+.lb-lines li { display: flex; justify-content: space-between; gap: 8px; }
+.lb-lines:empty::before { content: "No dishes yet"; color: #77756d; }
+.lb-mode { display: flex; gap: 2px; min-width: 180px; padding: 2px; border: 1px solid #161616; border-radius: 999px; }
 .lb-mode button {
   flex: 1;
   min-height: 24px;
@@ -701,8 +705,8 @@ a.project-visual:hover .view-project, a.project-visual:focus-visible .view-proje
   cursor: pointer;
 }
 .lb-mode button[aria-pressed="true"] { color: var(--paper); background: #161616; }
-.lb-items { margin-top: 6%; }
-.lb-items li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-block: 5.5%; border-bottom: 1px solid #dcd9cf; }
+.lb-items li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-block: .85em; border-bottom: 1px solid #dcd9cf; }
+.lb-items li:first-child { padding-top: 0; }
 .lb-items li > span { display: flex; flex-direction: column; gap: 2px; }
 .lb-items b { font-weight: 500; }
 .lb-items small { color: #55554f; font: clamp(8px, .7vw, 11px) var(--font-mono); }
@@ -733,12 +737,14 @@ a.project-visual:hover .view-project, a.project-visual:focus-visible .view-proje
 }
 .lb-order[aria-disabled="true"] { cursor: default; opacity: .55; }
 .lb-order.is-new { animation: demo-in 320ms var(--ease) both; }
+.lb-track { align-items: start; padding-top: clamp(14px, 2.4vw, 36px); }
+.lb-again { margin-top: auto; }
 .lb-track-id { color: #55554f; font: clamp(8px, .7vw, 11px) var(--font-mono); text-transform: uppercase; }
 /* Each step gets a dot; done steps fill in, the current one pulses. */
-.lb-track-now { margin-top: 10%; font: 600 clamp(17px, 1.9vw, 28px)/1.05 var(--font-sans); letter-spacing: -.03em; }
+.lb-track-now { margin-top: .5em; font: 600 clamp(17px, 2.2vw, 34px)/1.05 var(--font-sans); letter-spacing: -.03em; }
 .lb-track-now.is-new { animation: demo-in 320ms var(--ease) both; }
 .lb-track-sum { margin-top: .5em; color: #55554f; font: clamp(8px, .7vw, 11px) var(--font-mono); }
-.lb-steps { display: flex; flex-direction: column; gap: 1.3em; margin: 14% 0 auto; padding-left: 4px; list-style: none; }
+.lb-steps { display: flex; flex-wrap: wrap; gap: 1em clamp(16px, 3vw, 48px); margin: clamp(16px, 3vw, 44px) 0 clamp(16px, 2.4vw, 36px); padding-left: 4px; list-style: none; }
 .lb-steps li { position: relative; padding-left: 22px; color: #8a887f; transition: color 300ms; }
 .lb-steps li::before { content: ""; position: absolute; top: 50%; left: 0; width: 12px; height: 12px; border: 2px solid currentColor; border-radius: 50%; transform: translateY(-50%); }
 .lb-steps li.is-done, .lb-steps li.is-current { color: #161616; }
@@ -1024,12 +1030,10 @@ footer > p:last-child { justify-self: end; }
   .section { padding-block: 85px; }
   .project-visual { min-height: 92vw; padding: 20px; }
   .project-visual--kds { min-height: 0; }
-  .browser-frame, .cashier-frame, .xtremio-frame, .web-frame, .pb-frame { width: 100%; }
-  .project-visual--admin > .demo-hint, .project-visual--pos > .demo-hint, .project-visual--placebee > .demo-hint { width: 100%; }
-  .project-visual--lbapp { grid-template-columns: 1fr; justify-items: center; gap: 28px; }
-  .lb-copy { justify-self: stretch; }
-  .lb-copy strong { margin: 6% 0; }
-  .lb-phone { width: min(62vw, 240px); }
+  .browser-frame, .cashier-frame, .xtremio-frame, .web-frame, .pb-frame, .lb-frame { width: 100%; }
+  .project-visual--admin > .demo-hint, .project-visual--pos > .demo-hint, .project-visual--placebee > .demo-hint, .project-visual--lbapp > .demo-hint { width: 100%; }
+  /* On phones the cart drops below the menu. */
+  .lb-menu { grid-template-columns: 1fr; }
   /* The step list is decoration; on phones the booking form needs the width. */
   .pb-ui { grid-template-columns: 1fr; }
   .pb-steps { display: none; }
