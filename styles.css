@@ -830,12 +830,14 @@ a.project-visual:hover .view-project, a.project-visual:focus-visible .view-proje
 
 .impact-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   margin-top: clamp(90px, 11vw, 170px);
   border-block: 1px solid var(--line-strong);
 }
+/* Six results in a 3 × 2 grid. */
 .impact-grid li { min-height: 220px; padding: 25px; border-right: 1px solid var(--line-strong); }
-.impact-grid li:last-child { border-right: 0; }
+.impact-grid li:nth-child(3n) { border-right: 0; }
+.impact-grid li:nth-child(-n+3) { border-bottom: 1px solid var(--line-strong); }
 .impact-grid strong { display: block; margin-bottom: 55px; font-size: clamp(45px, 6vw, 92px); font-weight: 400; line-height: 1; letter-spacing: -.06em; }
 .impact-grid li > span { display: block; max-width: 13em; font-size: 14px; line-height: 1.35; }
 
@@ -987,12 +989,11 @@ footer > p:last-child { justify-self: end; }
   .project-visual { min-height: 70vw; }
   .project-visual--kds { min-height: 0; }
   .view-project { display: none; }
-  /* Two columns: "10+" spans the top row, the other four sit in a 2 × 2 grid. */
+  /* Two columns: the six results sit in a 2 × 3 grid. */
   .impact-grid { grid-template-columns: 1fr 1fr; }
   .impact-grid li { border-right: 0; border-bottom: 1px solid var(--line-strong); }
-  .impact-grid li:first-child { grid-column: 1 / -1; }
-  .impact-grid li:nth-child(2), .impact-grid li:nth-child(4) { border-right: 1px solid var(--line-strong); }
-  .impact-grid li:nth-child(n+4) { border-bottom: 0; }
+  .impact-grid li:nth-child(odd) { border-right: 1px solid var(--line-strong); }
+  .impact-grid li:nth-child(n+5) { border-bottom: 0; }
   .sites { grid-template-columns: 1fr 1fr; gap: 64px 24px; }
   .site-visual { aspect-ratio: 4 / 3; }
   .skills > div, .background > div { grid-template-columns: 1fr; }
