@@ -173,6 +173,17 @@ img { display: block; max-width: 100%; height: auto; }
   letter-spacing: -.06em;
   text-transform: uppercase;
 }
+/* Names the page in its one heading, in the same small mono style as the labels above. */
+.title-kicker {
+  display: block;
+  margin-bottom: clamp(12px, 2vh, 24px);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  font-stretch: 100%;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
 .title-line { display: block; overflow: hidden; padding-bottom: .04em; white-space: nowrap; }
 .title-line > span { display: inline-block; }
 .title-line--offset { padding-left: 15.5vw; }
@@ -182,8 +193,8 @@ img { display: block; max-width: 100%; height: auto; }
 /* The page's one orchestrated moment: the headline rises in, line by line. */
 @keyframes rise { from { transform: translateY(105%); } }
 .title-line > span { animation: rise 900ms var(--ease) both; }
-.title-line:nth-child(2) > span { animation-delay: 90ms; }
-.title-line:nth-child(3) > span { animation-delay: 180ms; }
+.title-line--offset > span { animation-delay: 90ms; }
+.title-line--outline > span { animation-delay: 180ms; }
 
 .hero-bottom {
   display: grid;
