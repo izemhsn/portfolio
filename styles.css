@@ -939,6 +939,11 @@ a.project-visual:hover .view-project, a.project-visual:focus-visible .view-proje
 .contact .section-heading + footer { margin-top: clamp(100px, 13vw, 200px); }
 .contact .section-heading h2 { font-size: clamp(36px, 4.6vw, 72px); line-height: 1; letter-spacing: -.045em; max-width: 14em; }
 .contact .section-lede { margin-top: 24px; }
+/* Hiring answers under the contact buttons: start, time zone, contract, relocation. */
+.hiring { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(20px, 2.4vw, 40px); max-width: 48em; margin-top: clamp(48px, 5vw, 72px); }
+.hiring > div { padding: 16px 0 22px; border-top: 1px solid var(--line-strong); }
+.hiring dt { margin-bottom: 8px; font: 11px/1.6 var(--font-mono); text-transform: uppercase; opacity: .8; }
+.hiring dd { font-size: clamp(15px, 1.15vw, 17px); line-height: 1.45; }
 .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; margin-top: 32px; font: 14px var(--font-mono); }
 .contact-link {
   display: flex;
@@ -1099,7 +1104,7 @@ footer > p:last-child { justify-self: end; }
 @media (max-width: 640px) {
   .row { grid-template-columns: 1fr; }
   .row-stack { grid-column: 1; }
-  .xtremio-detail ul, .sites, .lede-points { grid-template-columns: 1fr; }
+  .xtremio-detail ul, .sites, .lede-points, .hiring { grid-template-columns: 1fr; }
   .link-parts { grid-template-columns: 1fr 1fr; }
   .lede-points li + li { margin-top: 22px; }
   .group-heading { flex-direction: column; align-items: start; gap: 10px; }
