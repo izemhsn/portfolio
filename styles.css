@@ -282,7 +282,7 @@ img { display: block; max-width: 100%; height: auto; }
    ------------------------------------------------------------ */
 /* Work tabs (built by script.js): one group at a time. The tab names the group,
    so the group's own heading hides while the tabs are on. */
-.work-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 40px); margin-bottom: clamp(56px, 7vw, 110px); }
+.work-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 40px); margin-bottom: clamp(40px, 4.5vw, 72px); }
 .work-tabs [role="tab"] {
   display: grid;
   gap: 10px;
@@ -302,10 +302,86 @@ img { display: block; max-width: 100%; height: auto; }
 .work-tab-meta { font: 11px/1.5 var(--font-mono); text-transform: uppercase; }
 .work.has-tabs .work-group > .group-heading { display: none; }
 .work.has-tabs .work-group + .work-group { margin-top: 0; }
+/* All groups sit in one grid cell, so the box is as tall as the tallest group and the
+   cards come out the same size on every tab. A hidden group keeps its place but is
+   invisible, and out of the tab order and the accessibility tree. */
+.work-panels { display: grid; grid-template-columns: minmax(0, 1fr); }
+.work-panels > .work-group { display: flex; flex-direction: column; grid-area: 1 / 1; }
+.work-panels > .work-group[hidden] { visibility: hidden; }
+.work-panels .carousel { display: flex; flex: 1; flex-direction: column; }
+.work-panels .projects.is-carousel { flex: 1; }
 @media print {
   .work-tabs { display: none; }
   .work-group[hidden] { display: block; }
+  .work-panels { display: block; }
+  .work-panels > .work-group[hidden] { visibility: visible; }
   .work.has-tabs .work-group > .group-heading { display: flex; }
+}
+
+/* Work sliders (built by script.js): one project at a time, the next one peeking in.
+   Native horizontal scrolling with snap points, so swipe and trackpad just work. */
+.projects.is-carousel {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 86%;
+  grid-template-rows: 1fr auto;
+  gap: 0 clamp(16px, 2.4vw, 40px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.projects.is-carousel::-webkit-scrollbar { display: none; }
+/* Every slide spans the track's two rows (subgrid): all the pictures share one height and
+   all the caption rows another, so the slides are the same size whatever their text. */
+.projects.is-carousel > .project, .projects.is-carousel > .project:nth-child(even) { display: grid; grid-row: span 2; grid-template-rows: subgrid; width: auto; margin-left: 0; scroll-snap-align: start; }
+/* A peeking slide is one click target: clicking it brings it in (script.js). */
+.projects.is-carousel > .is-slide:not(.is-current) { cursor: pointer; }
+.projects.is-carousel > .is-slide:not(.is-current) * { cursor: inherit; }
+.projects.is-carousel:focus-visible { outline: 2px solid var(--paper); outline-offset: 6px; }
+/* Desktop: smaller slides, with more of the next one showing. */
+@media (min-width: 981px) {
+  .projects.is-carousel { grid-auto-columns: min(60%, 820px); }
+  .projects.is-carousel .project-visual { min-height: min(36vw, 500px); padding: clamp(20px, 2.6vw, 44px); }
+}
+/* Arrows on the slides' left and right edges, level with the middle of the demo
+   (--arrow-y, set by script.js). On desktop each sits half in the page margin, so it
+   barely covers a demo; light with a shadow, so it reads on every card colour. */
+.carousel { position: relative; }
+.carousel-btn {
+  position: absolute;
+  z-index: 2;
+  top: var(--arrow-y, 50%);
+  display: grid;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .28);
+  place-items: center;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: color 250ms, background-color 250ms, opacity 250ms, visibility 250ms;
+}
+.carousel-btn--prev { left: 0; }
+.carousel-btn--next { left: 100%; }
+.carousel-btn svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.carousel-btn:hover { background: var(--lime); }
+/* Nowhere to go: the arrow goes away. */
+.carousel-btn:disabled { visibility: hidden; opacity: 0; }
+.carousel-count { margin-top: clamp(20px, 2.4vw, 32px); font: 13px var(--font-mono); letter-spacing: .04em; }
+/* Below 981px the page margin is too narrow, so the arrows sit just inside the edges. */
+@media (max-width: 980px) {
+  .carousel-btn { width: 48px; height: 48px; transform: translateY(-50%); }
+  .carousel-btn--prev { left: 8px; }
+  .carousel-btn--next { left: auto; right: 8px; }
+}
+@media print {
+  .projects.is-carousel { display: flex; flex-direction: column; overflow: visible; }
+  .carousel-btn, .carousel-count { display: none; }
 }
 
 /* Work is split into groups (web apps, mobile apps, websites), each with its own heading. */
@@ -347,9 +423,9 @@ a.project-visual:hover .view-project, a.project-visual:focus-visible .view-proje
 
 .project-info {
   display: grid;
-  grid-template-columns: 1.4fr 1.4fr 1.2fr auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: baseline;
-  gap: 20px;
+  gap: 8px clamp(24px, 3.4vw, 56px);
   padding-top: 20px;
   border-top: 1px solid var(--line);
 }
@@ -360,7 +436,9 @@ a.project-visual:hover .view-project, a.project-visual:focus-visible .view-proje
 .project-info p, .project-info span { color: var(--fog); }
 /* On the blue Work band, grey fog drops to 3.8:1. A paper tint keeps it at 5.5:1 (WCAG AA). */
 .work .project-info p, .work .project-info span { color: rgba(244, 243, 239, .8); }
-.project-info span { font: 11px var(--font-mono); }
+.project-info span { grid-column: 3; font: 11px var(--font-mono); }
+/* Third column (stack and tag) lines up with the card's right edge */
+.project-info > :nth-child(n+3) { justify-self: end; text-align: right; }
 
 /* Mock frames tilt slightly and settle on hover. */
 .browser-frame, .cashier-frame, .price-phone, .phone, .xtremio-frame, .shot-frame, .lb-frame, .pb-frame {
@@ -578,39 +656,18 @@ a.project-visual:hover .view-project, a.project-visual:focus-visible .view-proje
 .cashier-pay[aria-disabled="true"] { cursor: default; opacity: .55; }
 
 /* Event Scanner */
-.project-visual--scan { display: block; background: var(--lime); }
-/* Left-aligned with the copy below; the panel's place-items would otherwise centre it under the phone. */
-.scan-mark { justify-self: start; font-size: clamp(64px, 10vw, 170px); font-weight: 600; line-height: .8; letter-spacing: -.09em; }
-/* The C sits in a round "lens": a true circle, with the letter centred inside. */
-.scan-mark span {
-  display: inline-grid;
-  width: .98em;
-  height: .98em;
-  margin: 0 .03em;
-  padding-left: .02em;
-  border-radius: 50%;
-  color: var(--lime);
-  background: var(--ink);
-  line-height: 1;
-  letter-spacing: 0;
-  place-items: center;
-  vertical-align: baseline;
-}
-.scan-copy { position: absolute; bottom: 9%; left: clamp(24px, 5vw, 80px); max-width: 15em; font-size: clamp(16px, 2vw, 30px); line-height: 1.1; letter-spacing: -.02em; }
-.scan-copy .demo-hint { display: block; max-width: 22em; margin-top: .9em; }
+/* Laid out like Price Check: the copy (.price-copy, styled below) on the left, the phone on the right. */
+.project-visual--scan { grid-template-columns: 1.2fr 1fr; gap: 6%; background: var(--lime); }
 .phone {
-  position: absolute;
-  right: 8%;
-  top: 50%;
-  width: clamp(130px, 19vw, 260px);
-  aspect-ratio: 9 / 18.5;
+  width: clamp(118px, 21vw, 280px); /* the same size as the Price Check phone */
+  aspect-ratio: .5;
   padding: clamp(5px, .6vw, 9px);
   border-radius: clamp(20px, 2.6vw, 36px);
   background: var(--ink);
   box-shadow: 0 35px 80px rgba(40, 70, 0, .3);
-  transform: translateY(-50%) rotate(6deg);
+  transform: rotate(6deg);
 }
-.project-visual--scan:hover .phone { transform: translateY(-50%) rotate(0) scale(1.02); }
+.project-visual--scan:hover .phone { transform: rotate(0) scale(1.02); }
 .phone-screen {
   position: relative;
   display: flex;
@@ -671,7 +728,7 @@ a.project-visual:hover .view-project, a.project-visual:focus-visible .view-proje
 .price-copy { display: flex; flex-direction: column; align-items: start; justify-self: start; }
 .price-copy small { font: clamp(7px, .8vw, 11px) var(--font-mono); text-transform: uppercase; }
 .price-copy strong { margin: 10% 0; font-size: clamp(30px, 6vw, 92px); font-weight: 500; line-height: .9; letter-spacing: -.06em; }
-.price-copy > span { font-size: clamp(11px, 1.3vw, 20px); }
+.price-copy > span { font-size: clamp(14px, 1.3vw, 20px); }
 .price-copy .demo-hint { display: block; max-width: 22em; margin-top: .9em; }
 .price-phone { width: clamp(118px, 21vw, 280px); aspect-ratio: .5; padding: 4%; border-radius: 12% / 6%; background: #111; box-shadow: 0 35px 80px rgba(4, 60, 54, .35); transform: rotate(5deg); }
 .project-visual--price:hover .price-phone { transform: rotate(0) scale(1.02); }
@@ -707,7 +764,7 @@ a.project-visual:hover .view-project, a.project-visual:focus-visible .view-proje
 
 /* 3pos.de */
 .project-visual--web { background: #f05a3c; }
-.web-frame { width: 86%; color: #161616; background: #eef0e9; box-shadow: 0 35px 80px rgba(80, 24, 12, .25); transform: rotate(2deg); transition: transform 600ms var(--ease); }
+.web-frame { width: 100%; color: #161616; background: #eef0e9; box-shadow: 0 35px 80px rgba(80, 24, 12, .25); transform: rotate(2deg); transition: transform 600ms var(--ease); }
 .project-visual--web:hover .web-frame { transform: rotate(0) scale(1.02); }
 .web-bar { display: flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; color: var(--paper); background: #171717; }
 .web-bar span { width: 5px; height: 5px; border-radius: 50%; background: #777; }
@@ -1075,7 +1132,6 @@ footer > p:last-child { justify-self: end; }
    Responsive
    ------------------------------------------------------------ */
 @media (max-width: 1100px) {
-  .project-info { grid-template-columns: 1fr 1fr; row-gap: 6px; }
   .row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
   .row-stack { grid-column: 2; padding-top: 0; }
 }
@@ -1138,11 +1194,15 @@ footer > p:last-child { justify-self: end; }
   .xtremio-detail ul, .sites, .lede-points, .hiring { grid-template-columns: 1fr; }
   /* Phones: the tabs keep their names and counts, without the tech stack. */
   .work-tab-stack { display: none; }
+  /* Phones: a wider slide, still with a sliver of the next one. */
+  .projects.is-carousel { grid-auto-columns: 90%; gap: 0 12px; }
   .link-parts { grid-template-columns: 1fr 1fr; }
   .lede-points li + li { margin-top: 22px; }
   .group-heading { flex-direction: column; align-items: start; gap: 10px; }
   .group-heading p { text-align: left; }
-  .project-info { grid-template-columns: 1fr; }
+  .project-info { grid-template-columns: 1fr; row-gap: 6px; }
+  .project-info span { grid-column: auto; }
+  .project-info > :nth-child(n+3) { justify-self: start; text-align: left; }
   .project-visual--kds { padding-inline: 14px; }
 }
 
@@ -1164,13 +1224,8 @@ footer > p:last-child { justify-self: end; }
   /* The step list is decoration; on phones the booking form needs the width. */
   .pb-ui { grid-template-columns: 1fr; }
   .pb-steps { display: none; }
-  .project-visual--price { grid-template-columns: 1fr; justify-items: center; }
+  .project-visual--price, .project-visual--scan { grid-template-columns: 1fr; justify-items: center; }
   .price-copy { justify-self: stretch; }
-  .project-visual--scan { min-height: 132vw; }
-  .phone, .project-visual--scan:hover .phone { top: auto; right: 7%; bottom: 7%; width: 40vw; transform: rotate(6deg); }
-  .scan-mark { font-size: 22vw; }
-  .scan-copy { max-width: 7.5em; font-size: 17px; }
-  .scan-copy .demo-hint { max-width: 8em; }
   .impact-grid li { min-height: 170px; padding: 18px; }
   .impact-grid strong { margin-bottom: 35px; }
   .contact-link span { font-size: 15vw; }
@@ -1180,13 +1235,6 @@ footer > p:last-child { justify-self: end; }
   /* Three tabs side by side: names shrink with the screen and stay on one line. */
   .work-tabs { gap: 12px; }
   .work-tab-name { font-size: clamp(15px, 4.6vw, 20px); letter-spacing: -.03em; white-space: nowrap; }
-}
-
-/* Smallest phones (320–360px): shrink the scanner phone and copy so they don't overlap. */
-@media (max-width: 360px) {
-  .phone, .project-visual--scan:hover .phone { width: 36vw; }
-  .scan-copy { max-width: 6.5em; font-size: 15px; }
-  .scan-copy .demo-hint { font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

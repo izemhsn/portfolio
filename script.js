@@ -826,6 +826,11 @@ function replay(el, cls, until) {
 
   list.append(...tabs);
   heading.after(list);
+  // The groups share one box (styles.css stacks them), so every tab is as tall as the tallest.
+  const panels = document.createElement('div');
+  panels.className = 'work-panels';
+  list.after(panels);
+  panels.append(...groups);
   work.classList.add('has-tabs');
   select(0);
 
@@ -853,6 +858,148 @@ function replay(el, cls, until) {
     if (link) openFor(link.getAttribute('href'));
   }, true);
   window.addEventListener('hashchange', () => openFor(location.hash));
+})();
+
+/* ------------------------------------------------------------
+   Work: each group's projects as a slider
+   One project at a time, with the next one peeking in. It scrolls
+   natively (swipe, trackpad, scroll snap); the buttons and counter are
+   added here, so without JavaScript the projects stay in a list.
+   ------------------------------------------------------------ */
+(() => {
+  const tracks = [...document.querySelectorAll('#work .work-group .projects')];
+
+  tracks.forEach((track) => {
+    const slides = [...track.querySelectorAll(':scope > .project')];
+    if (slides.length < 2) return;
+    const group = track.closest('.work-group');
+    const groupName = group.querySelector('.group-heading h3')?.textContent || 'Projects';
+    const pad = (n) => String(n).padStart(2, '0');
+
+    track.classList.add('is-carousel');
+    track.setAttribute('aria-label', `${groupName}: ${slides.length} projects`);
+    track.setAttribute('aria-roledescription', 'slider');
+    slides.forEach((slide, i) => {
+      slide.classList.add('is-slide');
+      slide.setAttribute('role', 'group');
+      slide.setAttribute('aria-roledescription', 'slide');
+      slide.setAttribute('aria-label', `${i + 1} of ${slides.length}`);
+    });
+
+    // Controls: previous and next arrows on the left and right edges of the slides,
+    // level with the middle of the demo; the counter sits under the slides.
+    const frame = document.createElement('div');
+    frame.className = 'carousel';
+    const counter = document.createElement('p');
+    counter.className = 'carousel-count';
+    counter.setAttribute('aria-hidden', 'true');
+    const status = document.createElement('p');
+    status.className = 'sr-only';
+    status.setAttribute('aria-live', 'polite');
+    const arrow = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+    const prev = document.createElement('button');
+    prev.type = 'button';
+    prev.className = 'carousel-btn carousel-btn--prev';
+    prev.setAttribute('aria-label', 'Previous project');
+    prev.innerHTML = arrow('M20 12H4M11 5l-7 7 7 7');
+    const next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'carousel-btn carousel-btn--next';
+    next.setAttribute('aria-label', 'Next project');
+    next.innerHTML = arrow('M4 12h16M13 5l7 7-7 7');
+    track.before(frame);
+    frame.append(prev, track, next, status);
+    frame.after(counter);
+
+    // Keep the arrows level with the middle of the demo pictures (all slides share one height).
+    const visual = slides[0].querySelector('.project-visual');
+    const placeArrows = () => {
+      if (visual?.offsetHeight) frame.style.setProperty('--arrow-y', `${visual.offsetHeight / 2}px`);
+    };
+
+    // The slide whose left edge is nearest the track's; at the far end, the last one.
+    let current = -1;
+    function update() {
+      if (!track.clientWidth) return; // in a hidden tab
+      const max = track.scrollWidth - track.clientWidth;
+      const left = track.getBoundingClientRect().left;
+      let index = slides.reduce((best, slide, i) =>
+        (Math.abs(slide.getBoundingClientRect().left - left) < Math.abs(slides[best].getBoundingClientRect().left - left) ? i : best), 0);
+      if (track.scrollLeft >= max - 2) index = slides.length - 1;
+      if (index === current) return;
+      current = index;
+      counter.textContent = `${pad(index + 1)} / ${pad(slides.length)}`;
+      prev.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+      slides.forEach((slide, i) => slide.classList.toggle('is-current', i === index));
+    }
+
+    function go(index, announce, instant = false) {
+      const i = Math.max(0, Math.min(slides.length - 1, index));
+      const offset = slides[i].getBoundingClientRect().left - track.getBoundingClientRect().left;
+      track.scrollBy({ left: offset, behavior: reduceMotion || instant ? 'auto' : 'smooth' });
+      if (announce) {
+        const name = slides[i].querySelector('.project-info h4, .project-info h3')?.textContent.trim();
+        status.textContent = `${i + 1} of ${slides.length}${name ? `: ${name}` : ''}`;
+      }
+    }
+
+    prev.addEventListener('click', () => go(current - 1, true));
+    next.addEventListener('click', () => go(current + 1, true));
+
+    // Clicking a peeking slide brings it in, instead of pressing a demo button in it.
+    // Capture phase, so the demo never sees the click. Keyboard clicks (detail 0) pass:
+    // focusing something in a slide already scrolls it into view.
+    track.addEventListener('click', (event) => {
+      if (event.detail === 0) return;
+      const i = slides.findIndex((slide) => slide.contains(event.target));
+      if (i < 0 || i === current) return;
+      event.preventDefault();
+      event.stopPropagation();
+      go(i, true);
+    }, true);
+    // ...and the press doesn't move focus into that demo either.
+    track.addEventListener('mousedown', (event) => {
+      const i = slides.findIndex((slide) => slide.contains(event.target));
+      if (i >= 0 && i !== current) event.preventDefault();
+    }, true);
+
+    // With the slider itself focused, the arrow keys move a whole slide (Home and End
+    // jump to the ends). Keys pressed inside a demo are left to the demo.
+    track.tabIndex = 0;
+    track.addEventListener('keydown', (event) => {
+      if (event.target !== track) return;
+      const to = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: slides.length - 1 }[event.key];
+      if (to === undefined) return;
+      event.preventDefault();
+      go(to, true);
+    });
+
+    let ticking = false;
+    track.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { update(); ticking = false; });
+    }, { passive: true });
+    // Hidden tabs have no size yet: recount when a group is shown or the window resizes.
+    new ResizeObserver(() => { current = -1; update(); placeArrows(); }).observe(track);
+    update();
+
+    // A link to something inside a slide (/#p-placebee): the browser scrolls it only
+    // partly into view, so snap its whole slide in once that scroll is done.
+    function showTarget(hash) {
+      let target = null;
+      try { target = hash.length > 1 ? document.querySelector(decodeURIComponent(hash)) : null; } catch { /* not a valid selector */ }
+      const i = target ? slides.findIndex((slide) => slide.contains(target)) : -1;
+      if (i >= 0) setTimeout(() => go(i, false, true), 60);
+    }
+    showTarget(location.hash);
+    window.addEventListener('hashchange', () => showTarget(location.hash));
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest?.('a[href^="#"]');
+      if (link) showTarget(link.getAttribute('href'));
+    });
+  });
 })();
 
 /* ------------------------------------------------------------
@@ -907,7 +1054,7 @@ function replay(el, cls, until) {
     '.group-heading',
     '.group-note',
     '.row',
-    '.project',
+    '.project:not(.is-slide)', // slides come into view sideways, so they skip the reveal
     '.impact-grid li',
     '.xtremio-detail',
     '.site',
