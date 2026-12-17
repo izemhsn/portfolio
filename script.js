@@ -774,34 +774,42 @@ function replay(el, cls, until) {
 (() => {
   if (reduceMotion || !('IntersectionObserver' in window)) return;
 
-  // Count the big numbers up from zero the first time they're seen. Screen readers
-  // get the final value straight away; only the visible copy animates.
+  // Count the big numbers up from zero the first time they're seen. The real figure
+  // stays the only text in the page, so screen readers and search engines read
+  // "50%", never "0%". It's hidden while the count runs, and the counting copy is
+  // drawn by CSS (strong[data-shown]::before), which isn't part of the page text.
   const counters = [...document.querySelectorAll('.impact-grid strong')].map((el) => {
     const text = el.textContent.trim();
     const match = text.match(/^(\d+)(.*)$/);
     if (!match) return null;
-    const visible = document.createElement('span');
-    visible.setAttribute('aria-hidden', 'true');
-    visible.textContent = `0${match[2]}`;
     const real = document.createElement('span');
     real.className = 'sr-only';
     real.textContent = text;
-    el.replaceChildren(visible, real);
-    return { el, visible, target: Number(match[1]), suffix: match[2] };
+    el.replaceChildren(real);
+    el.dataset.shown = `0${match[2]}`;
+    return { el, text, target: Number(match[1]), suffix: match[2] };
   }).filter(Boolean);
 
-  function countUp({ visible, target, suffix }, instant) {
+  // Back to plain text once the count is done.
+  function settle({ el, text }) {
+    delete el.dataset.shown;
+    el.textContent = text;
+  }
+
+  function countUp(counter, instant) {
     if (instant) {
-      visible.textContent = `${target}${suffix}`;
+      settle(counter);
       return;
     }
+    const { el, target, suffix } = counter;
     const start = performance.now();
     const DURATION = 1100;
     const frame = (now) => {
       const t = Math.min(1, (now - start) / DURATION);
       const eased = 1 - (1 - t) ** 3;
-      visible.textContent = `${Math.round(target * eased)}${suffix}`;
+      el.dataset.shown = `${Math.round(target * eased)}${suffix}`;
       if (t < 1) requestAnimationFrame(frame);
+      else settle(counter);
     };
     requestAnimationFrame(frame);
   }

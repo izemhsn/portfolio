@@ -30,6 +30,9 @@
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-# The résumé changes when it's updated, so revalidate it daily.
-/assets/*.pdf
-  Cache-Control: public, max-age=86400
+# The résumé is linked without a ?v= version, so browsers must check for a newer
+# copy on every visit (a quick 304 when it hasn't changed). The canonical header
+# tells Google that old addresses such as ...Resume.pdf?v=3 are this same file.
+/assets/El_Houssaine_IZEM_Full-Stack_Developer_Resume.pdf
+  Cache-Control: public, max-age=0, must-revalidate
+  Link: <https://izemhsn.com/assets/El_Houssaine_IZEM_Full-Stack_Developer_Resume.pdf>; rel="canonical"
