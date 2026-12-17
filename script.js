@@ -769,6 +769,93 @@ function replay(el, cls, until) {
 })();
 
 /* ------------------------------------------------------------
+   Work: tabs for web apps, mobile apps and websites
+   The tabs are built here, so without JavaScript (and when printing)
+   all three groups show, one after another, each under its heading.
+   ------------------------------------------------------------ */
+(() => {
+  const work = document.querySelector('#work');
+  const groups = work ? [...work.querySelectorAll('.work-group')] : [];
+  const heading = work?.querySelector('.section-heading');
+  if (groups.length < 2 || !heading) return;
+
+  const list = document.createElement('div');
+  list.className = 'work-tabs';
+  list.setAttribute('role', 'tablist');
+  list.setAttribute('aria-label', 'Work by type');
+
+  const tabs = groups.map((group) => {
+    const title = group.querySelector('.group-heading h3');
+    const stack = group.querySelector('.group-heading p');
+    const count = group.querySelectorAll('.project').length;
+
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.id = `${title.id}-tab`;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', `${title.id}-panel`);
+    const name = document.createElement('span');
+    name.className = 'work-tab-name';
+    name.textContent = title.textContent;
+    const meta = document.createElement('span');
+    meta.className = 'work-tab-meta';
+    meta.textContent = `${count} ${count === 1 ? 'project' : 'projects'}`;
+    if (stack) {
+      const tech = document.createElement('span');
+      tech.className = 'work-tab-stack';
+      tech.textContent = ` · ${stack.textContent}`;
+      meta.append(tech);
+    }
+    tab.append(name, meta);
+
+    group.id = `${title.id}-panel`;
+    group.setAttribute('role', 'tabpanel');
+    group.setAttribute('aria-labelledby', tab.id);
+    return tab;
+  });
+
+  function select(index, focus = false) {
+    tabs.forEach((tab, i) => {
+      const on = i === index;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      groups[i].hidden = !on;
+    });
+    if (focus) tabs[index].focus();
+  }
+
+  list.append(...tabs);
+  heading.after(list);
+  work.classList.add('has-tabs');
+  select(0);
+
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i)));
+  list.addEventListener('keydown', (event) => {
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    select((next + tabs.length) % tabs.length, true);
+  });
+
+  // A link or address that points inside a hidden group (/#p-scan) opens its tab first.
+  function openFor(hash) {
+    let target = null;
+    try { target = hash.length > 1 ? document.querySelector(decodeURIComponent(hash)) : null; } catch { /* not a valid selector */ }
+    const index = target ? groups.findIndex((group) => group.contains(target)) : -1;
+    if (index >= 0) select(index);
+  }
+  openFor(location.hash);
+  // Capture phase, so the tab is open before the browser scrolls to the target.
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest?.('a[href^="#"]');
+    if (link) openFor(link.getAttribute('href'));
+  }, true);
+  window.addEventListener('hashchange', () => openFor(location.hash));
+})();
+
+/* ------------------------------------------------------------
    Scroll reveal and count-up numbers
    ------------------------------------------------------------ */
 (() => {

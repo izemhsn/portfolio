@@ -280,6 +280,37 @@ img { display: block; max-width: 100%; height: auto; }
 /* ------------------------------------------------------------
    Project panels
    ------------------------------------------------------------ */
+/* Work tabs (built by script.js): one group at a time. The tab names the group,
+   so the group's own heading hides while the tabs are on. */
+.work-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 40px); margin-bottom: clamp(56px, 7vw, 110px); }
+.work-tabs [role="tab"] {
+  display: grid;
+  gap: 10px;
+  padding: 18px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  color: inherit;
+  background: none;
+  text-align: left;
+  opacity: .6;
+  cursor: pointer;
+  transition: opacity 200ms, border-color 200ms;
+}
+.work-tabs [role="tab"]:hover { opacity: .85; }
+.work-tabs [role="tab"][aria-selected="true"] { border-top: 3px solid var(--lime); padding-top: 16px; opacity: 1; }
+.work-tab-name { font-size: clamp(22px, 2.6vw, 40px); font-weight: 400; line-height: 1; letter-spacing: -.04em; }
+.work-tab-meta { font: 11px/1.5 var(--font-mono); text-transform: uppercase; }
+.work.has-tabs .work-group > .group-heading { display: none; }
+.work.has-tabs .work-group + .work-group { margin-top: 0; }
+@media print {
+  .work-tabs { display: none; }
+  .work-group[hidden] { display: block; }
+  .work.has-tabs .work-group > .group-heading { display: flex; }
+}
+
+/* Work is split into groups (web apps, mobile apps, websites), each with its own heading. */
+.work-group + .work-group { margin-top: clamp(120px, 15vw, 230px); }
+.work-group > .group-heading { margin-bottom: clamp(44px, 5.4vw, 80px); border-bottom: 1px solid var(--line-strong); }
 .projects { display: flex; flex-direction: column; gap: clamp(100px, 13vw, 200px); }
 .project { width: 82%; }
 .project:nth-child(even) { margin-left: auto; }
@@ -322,10 +353,10 @@ a.project-visual:hover .view-project, a.project-visual:focus-visible .view-proje
   padding-top: 20px;
   border-top: 1px solid var(--line);
 }
-.project-info h3, .project-info p { font-size: 13px; font-weight: 400; }
-.project-info h3 { font-size: clamp(18px, 1.5vw, 23px); font-weight: 500; line-height: 1.15; letter-spacing: -.015em; }
-.project-info h3 a { border-bottom: 1px solid var(--line-strong); }
-.project-info h3 a:hover { border-color: currentColor; }
+.project-info :is(h3, h4), .project-info p { font-size: 13px; font-weight: 400; }
+.project-info :is(h3, h4) { font-size: clamp(18px, 1.5vw, 23px); font-weight: 500; line-height: 1.15; letter-spacing: -.015em; }
+.project-info :is(h3, h4) a { border-bottom: 1px solid var(--line-strong); }
+.project-info :is(h3, h4) a:hover { border-color: currentColor; }
 .project-info p, .project-info span { color: var(--fog); }
 /* On the blue Work band, grey fog drops to 3.8:1. A paper tint keeps it at 5.5:1 (WCAG AA). */
 .work .project-info p, .work .project-info span { color: rgba(244, 243, 239, .8); }
@@ -1105,6 +1136,8 @@ footer > p:last-child { justify-self: end; }
   .row { grid-template-columns: 1fr; }
   .row-stack { grid-column: 1; }
   .xtremio-detail ul, .sites, .lede-points, .hiring { grid-template-columns: 1fr; }
+  /* Phones: the tabs keep their names and counts, without the tech stack. */
+  .work-tab-stack { display: none; }
   .link-parts { grid-template-columns: 1fr 1fr; }
   .lede-points li + li { margin-top: 22px; }
   .group-heading { flex-direction: column; align-items: start; gap: 10px; }
@@ -1144,6 +1177,9 @@ footer > p:last-child { justify-self: end; }
   .contact-link svg { width: 40px; }
   .contact-link { margin-block: 90px; }
   .social-links { gap: 16px; }
+  /* Three tabs side by side: names shrink with the screen and stay on one line. */
+  .work-tabs { gap: 12px; }
+  .work-tab-name { font-size: clamp(15px, 4.6vw, 20px); letter-spacing: -.03em; white-space: nowrap; }
 }
 
 /* Smallest phones (320–360px): shrink the scanner phone and copy so they don't overlap. */
