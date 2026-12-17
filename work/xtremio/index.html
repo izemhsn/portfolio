@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>xTremio by El Houssaine Izem: Stateless Stremio Add-on</title>
+  <meta name="description" content="How xTremio serves many users without a database: encrypted install links, caching, rate limits and 750+ tests, built with Node.js and Express 5.">
+  <meta name="author" content="El Houssaine Izem">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0000ee">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="xTremio by El Houssaine Izem">
+  <meta property="og:description" content="A Stremio add-on with no database: each user’s login is encrypted into their own install link. Node.js, Express 5 and 750+ tests.">
+  <meta property="og:url" content="https://izemhsn.com/work/xtremio/">
+  <meta property="og:site_name" content="izemhsn.com">
+  <meta property="og:image" content="https://izemhsn.com/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="El Houssaine Izem, full-stack developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="xTremio by El Houssaine Izem">
+  <meta name="twitter:description" content="A Stremio add-on with no database: each user’s login is encrypted into their own install link. Node.js, Express 5 and 750+ tests.">
+  <meta name="twitter:image" content="https://izemhsn.com/og-image.png?v=2">
+  <meta name="twitter:image:alt" content="El Houssaine Izem, full-stack developer">
+  <link rel="canonical" href="https://izemhsn.com/work/xtremio/">
+  <!-- This page lives at /work/xtremio/, so every URL here is root-relative. -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/archivo-v25-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","name":"xTremio","alternateName":"xTremio by El Houssaine Izem","description":"A self-hosted, stateless Stremio add-on for Xtream Codes accounts. Each user’s login is encrypted into their own install link, so one server handles many users with no database.","url":"https://izemhsn.com/work/xtremio/","codeRepository":"https://github.com/izemhsn/xTremio-stremio-addon","programmingLanguage":"JavaScript","runtimePlatform":"Node.js","author":{"@type":"Person","name":"El Houssaine Izem","url":"https://izemhsn.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://izemhsn.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://izemhsn.com/#projects"},{"@type":"ListItem","position":3,"name":"xTremio","item":"https://izemhsn.com/work/xtremio/"}]}]}</script>
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="/">izemhsn.com<span class="sr-only">, home</span></a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-label">Menu</span>
+      <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Site">
+      <a href="/#experience">Experience</a>
+      <a href="/#work">Work</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <p class="availability"><span class="status-dot" aria-hidden="true"></span>Available now</p>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Hero -->
+    <section class="hero hero--page" aria-labelledby="page-title">
+      <div class="hero-meta">
+        <p>Open-source project<br>Node.js &amp; Express 5</p>
+        <p class="hero-where">Self-hosted<br>MIT license</p>
+      </div>
+
+      <h1 id="page-title" class="hero-title hero-title--page">
+        <span class="title-line"><span>xTremio<b class="title-dot">.</b></span></span>
+        <span class="title-kicker title-kicker--after">by El Houssaine Izem</span>
+      </h1>
+
+      <div class="hero-bottom">
+        <p>xTremio is a Stremio add-on you host yourself. It takes an Xtream Codes account you already have and shows its live TV, movies and series inside Stremio. One server handles many users, and it has no database.</p>
+        <div class="hero-actions">
+          <a href="https://github.com/izemhsn/xTremio-stremio-addon">View the source</a>
+          <a href="#run">Run it yourself</a>
+        </div>
+        <a class="round-link" href="#how" aria-label="Jump to how it works">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- How the install link works -->
+    <section class="experience section" id="how" aria-labelledby="how-title">
+      <div class="section-heading">
+        <p class="section-meta">The main decision<br>src/config/token.js</p>
+        <div>
+          <h2 id="how-title">The account lives in the link.</h2>
+          <p class="section-lede">I wanted xTremio to be easy to manage and cheap to run, so it has no database: nothing to set up, back up or pay for. It also means the server never keeps a list of other people’s passwords.</p>
+          <p class="section-lede">When you fill in the setup form, the server encrypts your provider’s address, your username and your password into one long code. That code is the first part of your install link, so every request brings its own login.</p>
+        </div>
+      </div>
+
+      <figure class="link-panel">
+        <pre class="link-sample"><code><span>stremio://your-server/</span><wbr><b>v3</b>.<wbr><b>q8Zt…</b>.<wbr><b>Xw1c…</b>.<wbr><b>mB7uKf0RzYp4…</b>.<wbr><b>e5Hd…</b><wbr><span>/manifest.json</span></code></pre>
+        <ol class="link-parts" role="list">
+          <li><h3>Version</h3><p>Lets the server recognize and refuse links made in an older format.</p></li>
+          <li><h3>Random start</h3><p>12 new random bytes, so the same login never gives the same link twice.</p></li>
+          <li><h3>Integrity tag</h3><p>16 bytes from AES-GCM that reveal any change to the encrypted login.</p></li>
+          <li><h3>Your login</h3><p>Address, username and password, encrypted with AES-256-GCM.</p></li>
+          <li><h3>Signature</h3><p>HMAC-SHA256 over the other four parts. It is checked before anything is decrypted.</p></li>
+        </ol>
+        <figcaption>The five parts of an install link, shortened. The values are made up.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Hardening -->
+    <section class="side section section--joined" id="hardening" aria-labelledby="hardening-title">
+      <div class="section-heading">
+        <p class="section-meta">How it’s built<br>750+ tests</p>
+        <div>
+          <h2 id="hardening-title">Built for strangers and slow providers.</h2>
+          <p class="section-lede">Anyone can try to misuse a public server, and providers often answer late or not at all. Much of the code deals with those two facts.</p>
+        </div>
+      </div>
+
+      <div class="rows">
+        <div class="row">
+          <h3>Guessing the secret is slow</h3>
+          <div class="row-body"><p>Anyone with a link could test guesses of the server’s secret on their own computer. Each guess costs about 80 ms and 32 MB of memory, and in production the server won’t start with a short secret.</p></div>
+          <p class="row-stack">scrypt, separate keys for encrypting and signing</p>
+        </div>
+        <div class="row">
+          <h3>The secret can be changed</h3>
+          <div class="row-body"><p>The old secret can keep working next to the new one. Existing links still open while people move over, and new links use only the new secret.</p></div>
+          <p class="row-stack">Key rotation</p>
+        </div>
+        <div class="row">
+          <h3>Players never see the password</h3>
+          <div class="row-body"><p>A provider’s stream address contains your username and password. xTremio passes every stream through the server and rewrites the links inside live playlists, so the player only gets xTremio addresses.</p></div>
+          <p class="row-stack">Streaming proxy, HLS</p>
+        </div>
+        <div class="row">
+          <h3>Private networks are off limits</h3>
+          <div class="row-body"><p>The setup form accepts any server address, which could let someone reach machines behind yours. By default, requests to private addresses are blocked.</p></div>
+          <p class="row-stack">SSRF protection</p>
+        </div>
+        <div class="row">
+          <h3>Fewer calls to the provider</h3>
+          <div class="row-body"><p>Answers stay in memory for 30 minutes, within one size limit shared by all caches. When Stremio asks for a series and its streams at the same moment, the provider gets one request.</p></div>
+          <p class="row-stack">TTL cache, request sharing</p>
+        </div>
+        <div class="row">
+          <h3>Failures are expected</h3>
+          <div class="row-body"><p>A failed series lookup is tried three times, with a longer wait each time. If it still fails, xTremio leaves that series alone for five minutes.</p></div>
+          <p class="row-stack">Retries with backoff</p>
+        </div>
+        <div class="row">
+          <h3>Limits on every side</h3>
+          <div class="row-body"><p>Setup attempts are limited to ten a minute for each visitor. Streams are limited for each link, each address and the whole server.</p></div>
+          <p class="row-stack">Rate and stream limits</p>
+        </div>
+        <div class="row">
+          <h3>Tested on every push</h3>
+          <div class="row-body"><p>More than 750 tests run on Node 22 and 24. A release is published as a Docker image for regular servers and for ARM boards such as the Raspberry Pi.</p></div>
+          <p class="row-stack">Vitest, GitHub Actions, Docker</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trade-offs -->
+    <section class="skills-section section" id="trade-offs" aria-labelledby="trade-offs-title">
+      <div class="section-heading">
+        <p class="section-meta">Trade-offs</p>
+        <div>
+          <h2 id="trade-offs-title">What going without a database costs.</h2>
+        </div>
+      </div>
+
+      <dl class="tradeoffs">
+        <div><dt>One link can’t be cancelled</dt><dd>The server has no list of links, so it can’t switch one off. Changing the password at the provider is what stops an old link from working.</dd></div>
+        <div><dt>The secret is everything</dt><dd>If it’s lost, every link breaks. If it leaks along with a link, the password inside can be read.</dd></div>
+        <div><dt>Streams use your bandwidth</dt><dd>One person watching in 1080p uses roughly 5 to 10 Mbps in and the same out.</dd></div>
+      </dl>
+    </section>
+
+    <!-- Run it -->
+    <section class="side section" id="run" aria-labelledby="run-title">
+      <div class="section-heading">
+        <p class="section-meta">Node 22 or newer<br>or Docker</p>
+        <div>
+          <h2 id="run-title">Run it yourself.</h2>
+          <pre class="run-sample"><code>git clone https://github.com/izemhsn/xTremio-stremio-addon.git
+cd xTremio-stremio-addon
+npm install
+npm start</code></pre>
+          <p class="run-note">Open <code>localhost:3000/configure</code>, enter your provider’s details and install the link in Stremio. Started this way, links stop working when the server restarts. <a href="https://github.com/izemhsn/xTremio-stremio-addon#readme">The README</a> shows how to keep them, and how to run xTremio on a server.</p>
+          <p class="run-fineprint">xTremio hosts no content and comes with no channels. You need your own account with a provider. It is also a separate project from the other Stremio add-on called Xtremio.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact section" id="contact" aria-labelledby="contact-title">
+      <div class="section-heading">
+        <p class="section-meta">Available now<br>Open to remote &amp; relocation</p>
+        <div>
+          <h2 id="contact-title">Hiring a full-stack developer?</h2>
+          <p class="section-lede">I’m El Houssaine Izem. I built xTremio on my own time, alongside nearly six years of shipping web and mobile apps for a German point-of-sale platform. <a class="text-link" href="/#experience">See that work</a>.</p>
+          <div class="contact-actions">
+            <a href="mailto:izem.hsn@gmail.com">izem.hsn@gmail.com</a>
+            <a href="/assets/El_Houssaine_IZEM_Full-Stack_Developer_Resume.pdf" download>Résumé (PDF)</a>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <p>© <span id="year">2026</span> El Houssaine Izem</p>
+        <div class="social-links">
+          <a href="https://github.com/izemhsn" rel="me">GitHub</a>
+          <a href="https://www.linkedin.com/in/izemhsn" rel="me">LinkedIn</a>
+        </div>
+        <p><span id="local-time">--:--</span> in Morocco</p>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
