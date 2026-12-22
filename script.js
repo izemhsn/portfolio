@@ -124,15 +124,30 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
    ------------------------------------------------------------ */
 (() => {
   const timeEl = document.querySelector('#local-time');
-  const yearEl = document.querySelector('#year');
-  yearEl.textContent = new Date().getFullYear();
-  const fmt = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Africa/Casablanca',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  });
-  const update = () => { timeEl.textContent = fmt.format(new Date()); };
-  update();
-  setInterval(update, 30000);
+  document.querySelector('#year').textContent = new Date().getFullYear();
+
+  // Creating the time formatter is slow (about 100 ms on a phone), so the clock
+  // starts only when the footer is about to scroll into view, or on print.
+  let started = false;
+  const startClock = () => {
+    if (started) return;
+    started = true;
+    const fmt = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Africa/Casablanca',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    });
+    const update = () => { timeEl.textContent = fmt.format(new Date()); };
+    update();
+    setInterval(update, 30000);
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    startClock();
+  }, { rootMargin: '600px 0px' });
+  observer.observe(timeEl);
+  window.addEventListener('beforeprint', startClock);
 })();
