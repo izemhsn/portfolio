@@ -10,36 +10,51 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/archivo-v25-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-v24-latin-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <script src="/script.js" defer></script>
 </head>
-<body>
+<body class="page">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <a class="brand" href="/">izemhsn.com<span class="sr-only">, home</span></a>
+    <a class="brand" href="/">izemhsn<span class="brand-dot" aria-hidden="true">.</span><span class="sr-only">, home</span></a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-label">Menu</span>
+      <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Site">
+      <a href="/#experience">Experience</a>
+      <a href="/#work">Work</a>
+      <a href="/#services">Services</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+
+    <a class="availability" href="/#contact"><span class="status-dot" aria-hidden="true"></span>Available now</a>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="nf-title">
-      <div class="hero-meta">
-        <p>Error 404<br>Page not found</p>
-      </div>
-
-      <h1 id="nf-title" class="hero-title">
-        <span class="title-line" aria-hidden="true"><span>This page</span></span>
-        <span class="title-line title-line--offset" aria-hidden="true"><span>isn’t</span></span>
-        <span class="title-line title-line--outline" aria-hidden="true"><span>here<b class="title-dot">.</b></span></span>
-        <span class="sr-only">This page isn’t here.</span>
-      </h1>
-
-      <div class="hero-bottom">
+    <section class="intro intro--missing" aria-labelledby="nf-title">
+      <p class="label">Error 404<br>Page not found</p>
+      <h1 class="intro-title" id="nf-title">This page<br><span class="intro-offset">isn’t</span><br><span class="intro-outline">here</span>.</h1>
+      <div class="intro-bottom">
         <p>The link may be old or mistyped. Everything is on the homepage: my work, experience and how to reach me.</p>
-        <div class="hero-actions">
-          <a href="/">Back to the homepage</a>
-          <a href="mailto:izem.hsn@gmail.com">Email me</a>
+        <div class="pills">
+          <a class="pill" href="/">Back to the homepage</a>
+          <a class="pill pill--outline" href="mailto:izem.hsn@gmail.com">Email me</a>
         </div>
       </div>
     </section>
   </main>
+
+  <footer class="page-footer label">
+    <p>© <span id="year">2026</span> El Houssaine Izem</p>
+    <p><span id="local-time">--:--</span> in Morocco</p>
+    <p class="footer-links"><a href="mailto:izem.hsn@gmail.com?subject=Hiring%3A%20full-stack%20developer%20role">Email</a> <a href="https://github.com/izemhsn" rel="me">GitHub</a> <a href="https://www.linkedin.com/in/izemhsn" rel="me">LinkedIn</a></p>
+  </footer>
 </body>
 </html>

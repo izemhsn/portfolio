@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiosk &amp; QR Table Ordering Case Study | El Houssaine Izem</title>
+  <meta name="description" content="A fast-food kiosk and QR table ordering in Vue, with Socket.IO and Mollie payments. Together they handled 40% of orders for 3POS restaurants.">
+  <meta name="author" content="El Houssaine Izem">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0000ee">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Kiosk and TableBee: 40% of orders, self-service">
+  <meta property="og:description" content="Two self-service ordering apps for 3POS restaurants: a kiosk for fast-food counters, and TableBee, where diners scan a QR code at their table to order and pay.">
+  <meta property="og:url" content="https://izemhsn.com/work/kiosk-tablebee/">
+  <meta property="og:site_name" content="izemhsn.com">
+  <meta property="og:image" content="https://izemhsn.com/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="El Houssaine Izem, full-stack developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kiosk and TableBee: 40% of orders, self-service">
+  <meta name="twitter:description" content="Two self-service ordering apps for 3POS restaurants: a kiosk for fast-food counters, and TableBee, where diners scan a QR code at their table to order and pay.">
+  <meta name="twitter:image" content="https://izemhsn.com/og-image.png?v=2">
+  <meta name="twitter:image:alt" content="El Houssaine Izem, full-stack developer">
+  <link rel="canonical" href="https://izemhsn.com/work/kiosk-tablebee/">
+  <!-- This page lives at /work/kiosk-tablebee/, so every URL here is root-relative. -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/archivo-v25-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-v24-latin-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://izemhsn.com/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://izemhsn.com/#work"},{"@type":"ListItem","position":3,"name":"Kiosk and TableBee","item":"https://izemhsn.com/work/kiosk-tablebee/"}]}</script>
+  <script src="/script.js" defer></script>
+</head>
+<body class="page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="/">izemhsn<span class="brand-dot" aria-hidden="true">.</span><span class="sr-only">, home</span></a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-label">Menu</span>
+      <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Site">
+      <a href="/#experience">Experience</a>
+      <a href="/#work">Work</a>
+      <a href="/#services">Services</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a class="availability" href="#contact"><span class="status-dot" aria-hidden="true"></span>Available now</a>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Intro -->
+    <section class="page-intro" aria-labelledby="page-title">
+      <div class="split">
+        <p class="label">Case study 02 / 06<br>3POS, Kiosk and TableBee</p>
+        <div class="stack">
+          <h1 id="page-title">Kiosk and TableBee: Vue self-ordering, 40% of orders.</h1>
+          <p class="lede">Two self-service ordering apps for 3POS restaurants: a kiosk for fast-food counters, and TableBee, where diners scan a QR code at their table to order and pay.</p>
+          <dl class="facts">
+            <div><dt class="label">Role</dt><dd>Built TableBee’s first version</dd></div>
+            <div><dt class="label">Stack</dt><dd>Vue, TypeScript, Vuetify, Vuex, Socket.IO, Mollie</dd></div>
+            <div><dt class="label">Used in</dt><dd>Customer venues on the 3POS platform</dd></div>
+            <div><dt class="label">When</dt><dd>At 3POS, 2021–2026</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- The product: a recreated screen -->
+    <section class="band band--ink case-shot" aria-labelledby="product-title">
+      <div class="split">
+        <p class="label"><span id="product-title">The product</span><br>Recreation</p>
+        <div class="stack">
+          <div class="card-shot card-shot--lime"><img src="/assets/shots/kiosk-tablebee.jpg" srcset="/assets/shots/kiosk-tablebee-640.webp 640w, /assets/shots/kiosk-tablebee-960.webp 960w, /assets/shots/kiosk-tablebee-1440.webp 1440w" sizes="(min-width: 1000px) 80vw, max(608px, 100vw)" alt="Self-service kiosk menu next to the TableBee ordering page on a phone" width="1523" height="802" decoding="async"></div>
+          <p class="case-note">A close recreation of the real screen. Screenshots of 3POS products stay private under my contract, so this shows the layout and flow without any company data.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The result -->
+    <section class="band band--paper case-result" aria-labelledby="result-title">
+      <div class="split">
+        <p class="label"><span id="result-title">The result</span><br>of orders placed through the kiosk and TableBee</p>
+        <div class="stack">
+          <p class="case-number">40%</p>
+          <p class="case-claim">Of orders placed through the kiosk and TableBee.</p>
+          <div class="case-points">
+            <div><h2 class="label">The problem</h2><p>Counter staff took every order by hand, and guests at tables waited for someone to take their order and bring the bill. Both slowed service down.</p></div>
+            <div><h2 class="label">What I built</h2><p>I built TableBee’s first menu, cart and checkout, and later its all-you-can-eat mode and Mollie payments.</p></div>
+            <div><h2 class="label">The result</h2><p>Together, the kiosk and TableBee handled 40% of orders, which took pressure off the counter and turned tables faster.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Next case study -->
+    <a class="split case-next" href="/work/eventbee-scanner/"><span class="label">Next project<br>Case study 03 / 06</span> <span>EventBee Scanner</span></a>
+
+    <!-- Contact -->
+    <section class="band band--rule band--blue" id="contact" aria-labelledby="contact-title">
+      <div class="contact-row">
+        <div class="contact-main">
+          <div class="contact-copy">
+            <h2 id="contact-title">Hiring a full-stack developer?</h2>
+            <p class="lede">I’m available now for full-time, part-time or contract work. Email is the fastest way to reach me.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="contact-email" href="mailto:izem.hsn@gmail.com?subject=Hiring%3A%20full-stack%20developer%20role">izem.hsn@gmail.com</a>
+            <a href="/assets/El_Houssaine_IZEM_Full-Stack_Developer_Resume.pdf" download>Résumé (PDF)</a>
+            <a href="https://www.linkedin.com/in/izemhsn" rel="me">LinkedIn</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-who">
+            <p class="initials" aria-hidden="true">EI</p>
+            <div>
+              <p class="contact-name">El Houssaine Izem</p>
+              <p class="contact-role">Full-stack developer, Fes, Morocco</p>
+              <p class="contact-status label"><span class="status-dot" aria-hidden="true"></span>Available now, remote or relocation</p>
+            </div>
+          </div>
+          <dl class="contact-facts" aria-label="Hiring details">
+            <div><dt class="label">Start</dt><dd>Available now, with no notice period.</dd></div>
+            <div><dt class="label">Time zone</dt><dd>Fes, Morocco, UTC+0 all year. European hours, with US East Coast mornings.</dd></div>
+            <div><dt class="label">Contract</dt><dd>Full-time or part-time employment, or freelance contract work.</dd></div>
+            <div><dt class="label">Relocation</dt><dd>Within Morocco, or abroad with visa sponsorship. Remote works too.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer label">
+    <p>© <span id="year">2026</span> El Houssaine Izem</p>
+    <p><span id="local-time">--:--</span> in Morocco</p>
+    <p class="footer-links"><a href="mailto:izem.hsn@gmail.com?subject=Hiring%3A%20full-stack%20developer%20role">Email</a> <a href="https://github.com/izemhsn" rel="me">GitHub</a> <a href="https://www.linkedin.com/in/izemhsn" rel="me">LinkedIn</a></p>
+  </footer>
+</body>
+</html>
