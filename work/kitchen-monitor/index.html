@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kitchen Monitor: Vue 3 Case Study | El Houssaine Izem</title>
+  <meta name="description" content="How I led a live restaurant kitchen display from Vue 2 to Vue 3 and TypeScript, with orders over WebSockets and 30% faster rendering. Try the demo.">
+  <meta name="author" content="El Houssaine Izem">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0000ee">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Kitchen Monitor: live orders, 30% faster">
+  <meta property="og:description" content="A real-time Vue app that streams orders from the till and online channels to kitchen screens across restaurants. I led its migration from Vue 2 to Vue 3.">
+  <meta property="og:url" content="https://izemhsn.com/work/kitchen-monitor/">
+  <meta property="og:site_name" content="izemhsn.com">
+  <meta property="og:image" content="https://izemhsn.com/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="El Houssaine Izem, full-stack developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kitchen Monitor: live orders, 30% faster">
+  <meta name="twitter:description" content="A real-time Vue app that streams orders from the till and online channels to kitchen screens across restaurants. I led its migration from Vue 2 to Vue 3.">
+  <meta name="twitter:image" content="https://izemhsn.com/og-image.png?v=2">
+  <meta name="twitter:image:alt" content="El Houssaine Izem, full-stack developer">
+  <link rel="canonical" href="https://izemhsn.com/work/kitchen-monitor/">
+  <!-- This page lives at /work/kitchen-monitor/, so every URL here is root-relative. -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/archivo-v25-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-v24-latin-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://izemhsn.com/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://izemhsn.com/#work"},{"@type":"ListItem","position":3,"name":"Kitchen Monitor","item":"https://izemhsn.com/work/kitchen-monitor/"}]}</script>
+  <script src="/script.js" defer></script>
+</head>
+<body class="page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="/">izemhsn<span class="brand-dot" aria-hidden="true">.</span><span class="sr-only">, home</span></a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-label">Menu</span>
+      <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Site">
+      <a href="/#experience">Experience</a>
+      <a href="/#work">Work</a>
+      <a href="/#services">Services</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a class="availability" href="#contact"><span class="status-dot" aria-hidden="true"></span>Available now</a>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Intro -->
+    <section class="page-intro" aria-labelledby="page-title">
+      <div class="split">
+        <p class="label">Case study 01 / 06<br>3POS, Kitchen Monitor</p>
+        <div class="stack">
+          <h1 id="page-title">Kitchen Monitor: live orders, 30% faster.</h1>
+          <p class="lede">A real-time Vue app that streams orders from the till and online channels to kitchen screens across restaurants. I led its migration from Vue 2 to Vue 3.</p>
+          <dl class="facts">
+            <div><dt class="label">Role</dt><dd>Front-end developer, migration lead</dd></div>
+            <div><dt class="label">Stack</dt><dd>Vue 3, TypeScript, Vuetify, WebSockets</dd></div>
+            <div><dt class="label">Used in</dt><dd>Customer venues on the 3POS platform</dd></div>
+            <div><dt class="label">When</dt><dd>At 3POS, 2021–2026</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live demo (script.js) -->
+    <section class="band band--ink case-shot" aria-labelledby="product-title">
+      <div class="split">
+        <p class="label"><span id="product-title">Live demo</span><br>Try it</p>
+        <div class="stack">
+          <div class="kds-stage">
+            <div class="kds" role="group" aria-label="Kitchen Monitor demo">
+              <div class="kds-bar">
+                <b>Kitchen Monitor</b>
+                <div>
+                  <span class="kds-open"><i aria-hidden="true"></i><span class="kds-count" aria-live="polite">12 open</span></span>
+                  <button class="kds-reset" type="button">Reset demo</button>
+                </div>
+              </div>
+              <div class="kds-grid">
+                <button class="tk tk--late" type="button" aria-pressed="false">
+                  <span class="sr-only">Mark as done: order</span>
+                  <span class="tk-head"><span>#210</span> <span>12:40</span></span>
+                  <span class="tk-body"><span class="tk-where">Table 3</span> <span class="tk-items"><span>2× Chicken tagine</span> <span>1× Harira</span></span><span class="tk-done" aria-hidden="true">✓ Done</span></span>
+                </button>
+                <button class="tk tk--late" type="button" aria-pressed="false">
+                  <span class="sr-only">Mark as done: order</span>
+                  <span class="tk-head"><span>#211</span> <span>10:15</span></span>
+                  <span class="tk-body"><span class="tk-where">Table 8</span> <span class="tk-items"><span>1× Mixed grill</span> <span>2× Fries</span> <span>2× Cola</span></span><span class="tk-done" aria-hidden="true">✓ Done</span></span>
+                </button>
+                <button class="tk tk--late" type="button" aria-pressed="false">
+                  <span class="sr-only">Mark as done: order</span>
+                  <span class="tk-head"><span>#212</span> <span>08:42</span></span>
+                  <span class="tk-body"><span class="tk-where">Table 5</span> <span class="tk-items"><span>2× Smash burger</span> <span>1× Fries, no salt</span> <span>1× Mint tea</span></span><span class="tk-done" aria-hidden="true">✓ Done</span></span>
+                </button>
+                <button class="tk" type="button" aria-pressed="false">
+                  <span class="sr-only">Mark as done: order</span>
+                  <span class="tk-head"><span>#213</span> <span>07:05</span></span>
+                  <span class="tk-body"><span class="tk-where">Pickup</span> <span class="tk-items"><span>3× Falafel wrap</span> <span>1× Hummus</span></span><span class="tk-done" aria-hidden="true">✓ Done</span></span>
+                </button>
+                <button class="tk" type="button" aria-pressed="false">
+                  <span class="sr-only">Mark as done: order</span>
+                  <span class="tk-head"><span>#214</span> <span>05:30</span></span>
+                  <span class="tk-body"><span class="tk-where">Online, delivery</span> <span class="tk-items"><span>1× Pepperoni pizza</span> <span>1× Garlic bread</span></span><span class="tk-done" aria-hidden="true">✓ Done</span></span>
+                </button>
+                <button class="tk" type="button" aria-pressed="false">
+                  <span class="sr-only">Mark as done: order</span>
+                  <span class="tk-head"><span>#215</span> <span>04:10</span></span>
+                  <span class="tk-body"><span class="tk-where">Pickup</span> <span class="tk-items"><span>1× Chicken wrap</span> <span>1× Lemonade</span></span><span class="tk-done" aria-hidden="true">✓ Done</span></span>
+                </button>
+                <button class="tk" type="button" aria-pressed="false">
+                  <span class="sr-only">Mark as done: order</span>
+                  <span class="tk-head"><span>#216</span> <span>03:20</span></span>
+                  <span class="tk-body"><span class="tk-where">Table 2</span> <span class="tk-items"><span>2× Caesar salad</span> <span>2× Orange juice</span></span><span class="tk-done" aria-hidden="true">✓ Done</span></span>
+                </button>
+                <button class="tk tk--new" type="button" aria-pressed="false">
+                  <span class="sr-only">Mark as done: order</span>
+                  <span class="tk-head"><span>#217</span> <span>02:45</span></span>
+                  <span class="tk-body"><span class="tk-where">Kiosk</span> <span class="tk-items"><span>1× Cheeseburger menu</span> <span>1× Milkshake</span></span><span class="tk-done" aria-hidden="true">✓ Done</span></span>
+                </button>
+                <button class="tk tk--new" type="button" aria-pressed="false">
+                  <span class="sr-only">Mark as done: order</span>
+                  <span class="tk-head"><span>#218</span> <span>01:35</span></span>
+                  <span class="tk-body"><span class="tk-where">QR, table 12</span> <span class="tk-items"><span>3× Mint tea</span> <span>2× Msemen</span></span><span class="tk-done" aria-hidden="true">✓ Done</span></span>
+                </button>
+                <button class="tk tk--new" type="button" aria-pressed="false">
+                  <span class="sr-only">Mark as done: order</span>
+                  <span class="tk-head"><span>#219</span> <span>01:10</span></span>
+                  <span class="tk-body"><span class="tk-where">Online, pickup</span> <span class="tk-items"><span>1× Club sandwich</span> <span>1× Iced tea</span></span><span class="tk-done" aria-hidden="true">✓ Done</span></span>
+                </button>
+                <button class="tk tk--new" type="button" aria-pressed="false">
+                  <span class="sr-only">Mark as done: order</span>
+                  <span class="tk-head"><span>#220</span> <span>00:40</span></span>
+                  <span class="tk-body"><span class="tk-where">Kiosk</span> <span class="tk-items"><span>2× Nuggets menu</span></span><span class="tk-done" aria-hidden="true">✓ Done</span></span>
+                </button>
+                <button class="tk tk--new" type="button" aria-pressed="false">
+                  <span class="sr-only">Mark as done: order</span>
+                  <span class="tk-head"><span>#221</span> <span>00:20</span></span>
+                  <span class="tk-body"><span class="tk-where">Online, delivery</span> <span class="tk-items"><span>2× Margherita</span> <span>1× Caesar salad</span></span><span class="tk-done" aria-hidden="true">✓ Done</span></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="case-note">A working recreation of the screen with sample orders. Tap an order to mark it done. Screenshots of 3POS products stay private under my contract, so this shows how it works without any company data.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The result -->
+    <section class="band band--paper case-result" aria-labelledby="result-title">
+      <div class="split">
+        <p class="label"><span id="result-title">The result</span><br>faster rendering after the Vue 3 migration</p>
+        <div class="stack">
+          <p class="case-number">30%</p>
+          <p class="case-claim">Faster rendering after the Vue 3 migration.</p>
+          <div class="case-points">
+            <div><h2 class="label">The problem</h2><p>Orders arrive from the till and online channels at once, and the screen has to keep up.</p></div>
+            <div><h2 class="label">What I built</h2><p>I led the move from Vue 2 to Vue 3 and TypeScript on a live WebSocket feed.</p></div>
+            <div><h2 class="label">The result</h2><p>Rendering performance improved by 30% after the migration.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Next case study -->
+    <a class="split case-next" href="/work/kiosk-tablebee/"><span class="label">Next project<br>Case study 02 / 06</span> <span>Kiosk and TableBee</span></a>
+
+    <!-- Contact -->
+    <section class="band band--rule band--blue" id="contact" aria-labelledby="contact-title">
+      <div class="contact-row">
+        <div class="contact-main">
+          <div class="contact-copy">
+            <h2 id="contact-title">Hiring a full-stack developer?</h2>
+            <p class="lede">I’m available now for full-time, part-time or contract work. Email is the fastest way to reach me.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="contact-email" href="mailto:izem.hsn@gmail.com?subject=Hiring%3A%20full-stack%20developer%20role">izem.hsn@gmail.com</a>
+            <a href="/assets/El_Houssaine_IZEM_Full-Stack_Developer_Resume.pdf" download>Résumé (PDF)</a>
+            <a href="https://www.linkedin.com/in/izemhsn" rel="me">LinkedIn</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-who">
+            <p class="initials" aria-hidden="true">EI</p>
+            <div>
+              <p class="contact-name">El Houssaine Izem</p>
+              <p class="contact-role">Full-stack developer, Fes, Morocco</p>
+              <p class="contact-status label"><span class="status-dot" aria-hidden="true"></span>Available now, remote or relocation</p>
+            </div>
+          </div>
+          <dl class="contact-facts" aria-label="Hiring details">
+            <div><dt class="label">Start</dt><dd>Available now, with no notice period.</dd></div>
+            <div><dt class="label">Time zone</dt><dd>Fes, Morocco, UTC+0 all year. European hours, with US East Coast mornings.</dd></div>
+            <div><dt class="label">Contract</dt><dd>Full-time or part-time employment, or freelance contract work.</dd></div>
+            <div><dt class="label">Relocation</dt><dd>Within Morocco, or abroad with visa sponsorship. Remote works too.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer label">
+    <p>© <span id="year">2026</span> El Houssaine Izem</p>
+    <p><span id="local-time">--:--</span> in Morocco</p>
+    <p class="footer-links"><a href="mailto:izem.hsn@gmail.com?subject=Hiring%3A%20full-stack%20developer%20role">Email</a> <a href="https://github.com/izemhsn" rel="me">GitHub</a> <a href="https://www.linkedin.com/in/izemhsn" rel="me">LinkedIn</a></p>
+  </footer>
+</body>
+</html>

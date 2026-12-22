@@ -28,15 +28,16 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/archivo-v25-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-v24-latin-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","name":"xTremio","alternateName":"xTremio by El Houssaine Izem","description":"A self-hosted, stateless Stremio add-on for Xtream Codes accounts. Each user’s login is encrypted into their own install link, so one server handles many users with no database.","url":"https://izemhsn.com/work/xtremio/","codeRepository":"https://github.com/izemhsn/xTremio-stremio-addon","programmingLanguage":"JavaScript","runtimePlatform":"Node.js","author":{"@type":"Person","name":"El Houssaine Izem","url":"https://izemhsn.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://izemhsn.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://izemhsn.com/#projects"},{"@type":"ListItem","position":3,"name":"xTremio","item":"https://izemhsn.com/work/xtremio/"}]}]}</script>
   <script src="/script.js" defer></script>
 </head>
-<body>
+<body class="page">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <a class="brand" href="/">izemhsn.com<span class="sr-only">, home</span></a>
+    <a class="brand" href="/">izemhsn<span class="brand-dot" aria-hidden="true">.</span><span class="sr-only">, home</span></a>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="menu-label">Menu</span>
@@ -46,177 +47,141 @@
     <nav class="site-nav" id="site-nav" aria-label="Site">
       <a href="/#experience">Experience</a>
       <a href="/#work">Work</a>
+      <a href="/#services">Services</a>
       <a href="/#projects">Projects</a>
       <a href="/#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
 
-    <p class="availability"><span class="status-dot" aria-hidden="true"></span>Available now</p>
+    <a class="availability" href="#contact"><span class="status-dot" aria-hidden="true"></span>Available now</a>
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- Hero -->
-    <section class="hero hero--page" aria-labelledby="page-title">
-      <div class="hero-meta">
-        <p>Open-source project<br>Node.js &amp; Express 5</p>
-        <p class="hero-where">Self-hosted<br>MIT license</p>
-      </div>
-
-      <h1 id="page-title" class="hero-title hero-title--page">
-        <span class="title-line"><span>xTremio<b class="title-dot">.</b></span></span>
-        <span class="title-kicker title-kicker--after">by El Houssaine Izem</span>
-      </h1>
-
-      <div class="hero-bottom">
-        <p>xTremio is a Stremio add-on you host yourself. It takes an Xtream Codes account you already have and shows its live TV, movies and series inside Stremio. One server handles many users, and it has no database.</p>
-        <div class="hero-actions">
-          <a href="https://github.com/izemhsn/xTremio-stremio-addon">View the source</a>
-          <a href="#run">Run it yourself</a>
+    <!-- Intro -->
+    <section class="page-intro" aria-labelledby="page-title">
+      <div class="split">
+        <p class="label">Side project<br>Open source, MIT license</p>
+        <div class="stack">
+          <h1 id="page-title">xTremio: one server, many users, no database.</h1>
+          <p class="lede">A self-hosted Stremio add-on. It connects to an Xtream Codes account you already have and shows that provider’s live TV, movies and series in Stremio. One server serves many users and stores nothing.</p>
+          <div class="pills">
+            <a class="pill" href="https://github.com/izemhsn/xTremio-stremio-addon">Source on GitHub</a>
+            <a class="pill pill--outline" href="#run">Run it yourself</a>
+          </div>
+          <dl class="facts">
+            <div><dt class="label">Role</dt><dd>Sole developer, built in my own time</dd></div>
+            <div><dt class="label">Stack</dt><dd>Node.js, Express 5, Vitest, GitHub Actions, Docker</dd></div>
+            <div><dt class="label">Runs on</dt><dd>Node 22 or newer, or Docker, including ARM boards like the Raspberry Pi</dd></div>
+            <div><dt class="label">License</dt><dd>MIT, self-hosted</dd></div>
+          </dl>
         </div>
-        <a class="round-link" href="#how" aria-label="Jump to how it works">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
-        </a>
       </div>
     </section>
 
     <!-- How the install link works -->
-    <section class="experience section" id="how" aria-labelledby="how-title">
-      <div class="section-heading">
-        <p class="section-meta">The main decision<br>src/config/token.js</p>
-        <div>
-          <h2 id="how-title">The account lives in the link.</h2>
-          <p class="section-lede">I wanted xTremio to be easy to manage and cheap to run, so it has no database: nothing to set up, back up or pay for. It also means the server never keeps a list of other people’s passwords.</p>
-          <p class="section-lede">When you fill in the setup form, the server encrypts your provider’s address, your username and your password into one long code. That code is the first part of your install link, so every request brings its own login.</p>
-        </div>
-      </div>
-
-      <figure class="link-panel">
-        <pre class="link-sample"><code><span>stremio://your-server/</span><wbr><b>v3</b>.<wbr><b>q8Zt…</b>.<wbr><b>Xw1c…</b>.<wbr><b>mB7uKf0RzYp4…</b>.<wbr><b>e5Hd…</b><wbr><span>/manifest.json</span></code></pre>
-        <ol class="link-parts" role="list">
-          <li><h3>Version</h3><p>Lets the server recognize and refuse links made in an older format.</p></li>
-          <li><h3>Random start</h3><p>12 new random bytes, so the same login never gives the same link twice.</p></li>
-          <li><h3>Integrity tag</h3><p>16 bytes from AES-GCM that reveal any change to the encrypted login.</p></li>
-          <li><h3>Your login</h3><p>Address, username and password, encrypted with AES-256-GCM.</p></li>
-          <li><h3>Signature</h3><p>HMAC-SHA256 over the other four parts. It is checked before anything is decrypted.</p></li>
-        </ol>
-        <figcaption>The five parts of an install link, shortened. The values are made up.</figcaption>
-      </figure>
-    </section>
-
-    <!-- Hardening -->
-    <section class="side section section--joined" id="hardening" aria-labelledby="hardening-title">
-      <div class="section-heading">
-        <p class="section-meta">How it’s built<br>750+ tests</p>
-        <div>
-          <h2 id="hardening-title">Built for strangers and slow providers.</h2>
-          <p class="section-lede">Anyone can try to misuse a public server, and providers often answer late or not at all. Much of the code deals with those two facts.</p>
-        </div>
-      </div>
-
-      <div class="rows">
-        <div class="row">
-          <h3>Guessing the secret is slow</h3>
-          <div class="row-body"><p>Anyone with a link could test guesses of the server’s secret on their own computer. Each guess costs about 80 ms and 32 MB of memory, and in production the server won’t start with a short secret.</p></div>
-          <p class="row-stack">scrypt, separate keys for encrypting and signing</p>
-        </div>
-        <div class="row">
-          <h3>The secret can be changed</h3>
-          <div class="row-body"><p>The old secret can keep working next to the new one. Existing links still open while people move over, and new links use only the new secret.</p></div>
-          <p class="row-stack">Key rotation</p>
-        </div>
-        <div class="row">
-          <h3>Players never see the password</h3>
-          <div class="row-body"><p>A provider’s stream address contains your username and password. xTremio passes every stream through the server and rewrites the links inside live playlists, so the player only gets xTremio addresses.</p></div>
-          <p class="row-stack">Streaming proxy, HLS</p>
-        </div>
-        <div class="row">
-          <h3>Private networks are off limits</h3>
-          <div class="row-body"><p>The setup form accepts any server address, which could let someone reach machines behind yours. By default, requests to private addresses are blocked.</p></div>
-          <p class="row-stack">SSRF protection</p>
-        </div>
-        <div class="row">
-          <h3>Fewer calls to the provider</h3>
-          <div class="row-body"><p>Answers stay in memory for 30 minutes, within one size limit shared by all caches. When Stremio asks for a series and its streams at the same moment, the provider gets one request.</p></div>
-          <p class="row-stack">TTL cache, request sharing</p>
-        </div>
-        <div class="row">
-          <h3>Failures are expected</h3>
-          <div class="row-body"><p>A failed series lookup is tried three times, with a longer wait each time. If it still fails, xTremio leaves that series alone for five minutes.</p></div>
-          <p class="row-stack">Retries with backoff</p>
-        </div>
-        <div class="row">
-          <h3>Limits on every side</h3>
-          <div class="row-body"><p>Setup attempts are limited to ten a minute for each visitor. Streams are limited for each link, each address and the whole server.</p></div>
-          <p class="row-stack">Rate and stream limits</p>
-        </div>
-        <div class="row">
-          <h3>Tested on every push</h3>
-          <div class="row-body"><p>More than 750 tests run on Node 22 and 24. A release is published as a Docker image for regular servers and for ARM boards such as the Raspberry Pi.</p></div>
-          <p class="row-stack">Vitest, GitHub Actions, Docker</p>
+    <section class="band band--ink case-shot" id="how" aria-labelledby="how-title">
+      <div class="split">
+        <p class="label">How it works<br>The account lives in the link</p>
+        <div class="stack">
+          <h2 class="case-title" id="how-title">No database, so nothing to leak.</h2>
+          <p class="lede">The setup form encrypts the provider address, username and password into one code, and that code becomes part of the install link. Every request carries its own login, so the server never stores anyone’s credentials. It also keeps the project easy to run and cheap to host.</p>
+          <div class="anatomy">
+            <h3 class="label">Anatomy of an install link</h3>
+            <ol role="list">
+              <li><b class="label">Version</b><span>v3</span></li>
+              <li><b class="label">Random bytes</b><span>12 bytes, so the same login never makes the same link</span></li>
+              <li><b class="label">Integrity tag</b><span>16-byte AES-GCM tag</span></li>
+              <li><b class="label">Encrypted login</b><span>Provider address, username and password, AES-256-GCM</span></li>
+              <li><b class="label">Signature</b><span>HMAC-SHA256, checked before decrypting</span></li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Trade-offs -->
-    <section class="skills-section section" id="trade-offs" aria-labelledby="trade-offs-title">
-      <div class="section-heading">
-        <p class="section-meta">Trade-offs</p>
-        <div>
-          <h2 id="trade-offs-title">What going without a database costs.</h2>
+    <!-- The result -->
+    <section class="band band--paper case-result" aria-labelledby="result-title">
+      <div class="split">
+        <p class="label"><span id="result-title">The result</span><br>Built for strangers and slow providers</p>
+        <div class="stack">
+          <p class="case-number">750+</p>
+          <p class="case-claim">Tests, run on Node 22 and 24 in GitHub Actions. Releases ship as a Docker image, ARM builds included.</p>
+          <div class="case-points">
+            <div><h2 class="label">Slow to guess</h2><p>The secret is stretched with scrypt, about 80 ms and 32 MB per guess. Production refuses to start with a short secret, and encryption and signing use separate keys.</p></div>
+            <div><h2 class="label">Key rotation</h2><p>An old secret keeps working next to the new one, so existing links survive a migration.</p></div>
+            <div><h2 class="label">Passwords stay hidden</h2><p>Streams pass through the server, which rewrites live HLS playlists, so players never see the provider password.</p></div>
+            <div><h2 class="label">SSRF protection</h2><p>Requests to private network addresses are blocked by default.</p></div>
+            <div><h2 class="label">Cache and shared calls</h2><p>A 30-minute in-memory cache with one shared size limit. Requests for the same series or stream at once share one provider call.</p></div>
+            <div><h2 class="label">Retries and rate limits</h2><p>Failed series lookups retry three times with growing waits, then pause for five minutes. Setup, streams per link, per address and server-wide are all rate limited.</p></div>
+          </div>
+          <h2 class="case-subtitle">The trade-offs</h2>
+          <div class="case-points">
+            <div><h3 class="label">No server-side cancel</h3><p>A link can’t be revoked on the server. Changing the password at the provider is the only way to stop an old link.</p></div>
+            <div><h3 class="label">The secret matters</h3><p>Losing it breaks every link. If it leaks together with a link, the password inside can be read.</p></div>
+            <div><h3 class="label">Bandwidth</h3><p>Every stream goes through the server, roughly 5 to 10 Mbps each way for one 1080p viewer.</p></div>
+          </div>
         </div>
       </div>
-
-      <dl class="tradeoffs">
-        <div><dt>One link can’t be cancelled</dt><dd>The server has no list of links, so it can’t switch one off. Changing the password at the provider is what stops an old link from working.</dd></div>
-        <div><dt>The secret is everything</dt><dd>If it’s lost, every link breaks. If it leaks along with a link, the password inside can be read.</dd></div>
-        <div><dt>Streams use your bandwidth</dt><dd>One person watching in 1080p uses roughly 5 to 10 Mbps in and the same out.</dd></div>
-      </dl>
     </section>
 
     <!-- Run it -->
-    <section class="side section" id="run" aria-labelledby="run-title">
-      <div class="section-heading">
-        <p class="section-meta">Node 22 or newer<br>or Docker</p>
-        <div>
-          <h2 id="run-title">Run it yourself.</h2>
-          <pre class="run-sample"><code>git clone https://github.com/izemhsn/xTremio-stremio-addon.git
-cd xTremio-stremio-addon
+    <section class="band band--ink case-shot" id="run" aria-labelledby="run-title">
+      <div class="split">
+        <p class="label">Run it yourself<br>Node 22+ or Docker</p>
+        <div class="stack stack--run">
+          <h2 class="case-title" id="run-title">Three commands to start.</h2>
+          <pre class="run-sample" tabindex="0" role="region" aria-label="Setup commands"><code>git clone https://github.com/izemhsn/xTremio-stremio-addon.git
+<i># then, in the new folder</i>
 npm install
-npm start</code></pre>
-          <p class="run-note">Open <code>localhost:3000/configure</code>, enter your provider’s details and install the link in Stremio. Started this way, links stop working when the server restarts. <a href="https://github.com/izemhsn/xTremio-stremio-addon#readme">The README</a> shows how to keep them, and how to run xTremio on a server.</p>
-          <p class="run-fineprint">xTremio hosts no content and comes with no channels. You need your own account with a provider. It is also a separate project from the other Stremio add-on called Xtremio.</p>
+npm start
+<i># open the setup page</i>
+<b>localhost:3000/configure</b></code></pre>
+          <p class="run-note">Links stop working after a restart unless you set a fixed secret. The <a href="https://github.com/izemhsn/xTremio-stremio-addon#readme">README</a> explains how to keep them and deploy on a server. xTremio hosts no content and includes no channels: you need your own provider account. It is not related to the Stremio add-on called Xtremio.</p>
         </div>
       </div>
     </section>
 
+    <!-- Back to the projects -->
+    <a class="split case-next" href="/#projects"><span class="label">Back to<br>Open-source and side projects</span> <span>All projects</span></a>
+
     <!-- Contact -->
-    <section class="contact section" id="contact" aria-labelledby="contact-title">
-      <div class="section-heading">
-        <p class="section-meta">Available now<br>Open to remote &amp; relocation</p>
-        <div>
-          <h2 id="contact-title">Hiring a full-stack developer?</h2>
-          <p class="section-lede">I’m El Houssaine Izem. I built xTremio on my own time, alongside nearly six years of shipping web and mobile apps for a German point-of-sale platform. <a class="text-link" href="/#experience">See that work</a>.</p>
-          <div class="contact-actions">
-            <a href="mailto:izem.hsn@gmail.com">izem.hsn@gmail.com</a>
-            <a href="/assets/El_Houssaine_IZEM_Full-Stack_Developer_Resume.pdf" download>Résumé (PDF)</a>
+    <section class="band band--rule band--blue" id="contact" aria-labelledby="contact-title">
+      <div class="contact-row">
+        <div class="contact-main">
+          <div class="contact-copy">
+            <h2 id="contact-title">Hiring a full-stack developer?</h2>
+            <p class="lede">I’m available now for full-time, part-time or contract work. Email is the fastest way to reach me.</p>
           </div>
-          <dl class="hiring" aria-label="Hiring details">
-            <div><dt>Start</dt><dd>Available now, with no notice period.</dd></div>
-            <div><dt>Time zone</dt><dd>Fes, Morocco, UTC+0 (GMT) all year. I work European hours and can overlap with US East Coast mornings.</dd></div>
-            <div><dt>Contract</dt><dd>Full-time or part-time employment, or contract work as a freelancer.</dd></div>
-            <div><dt>Relocation</dt><dd>Open to relocating within Morocco, or abroad with work visa sponsorship. Remote works too.</dd></div>
+          <div class="contact-actions">
+            <a class="contact-email" href="mailto:izem.hsn@gmail.com?subject=Hiring%3A%20full-stack%20developer%20role">izem.hsn@gmail.com</a>
+            <a href="/assets/El_Houssaine_IZEM_Full-Stack_Developer_Resume.pdf" download>Résumé (PDF)</a>
+            <a href="https://www.linkedin.com/in/izemhsn" rel="me">LinkedIn</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-who">
+            <p class="initials" aria-hidden="true">EI</p>
+            <div>
+              <p class="contact-name">El Houssaine Izem</p>
+              <p class="contact-role">Full-stack developer, Fes, Morocco</p>
+              <p class="contact-status label"><span class="status-dot" aria-hidden="true"></span>Available now, remote or relocation</p>
+            </div>
+          </div>
+          <dl class="contact-facts" aria-label="Hiring details">
+            <div><dt class="label">Start</dt><dd>Available now, with no notice period.</dd></div>
+            <div><dt class="label">Time zone</dt><dd>Fes, Morocco, UTC+0 all year. European hours, with US East Coast mornings.</dd></div>
+            <div><dt class="label">Contract</dt><dd>Full-time or part-time employment, or freelance contract work.</dd></div>
+            <div><dt class="label">Relocation</dt><dd>Within Morocco, or abroad with visa sponsorship. Remote works too.</dd></div>
           </dl>
         </div>
       </div>
-      <footer>
-        <p>© <span id="year">2026</span> El Houssaine Izem</p>
-        <div class="social-links">
-          <a href="https://github.com/izemhsn" rel="me">GitHub</a>
-          <a href="https://www.linkedin.com/in/izemhsn" rel="me">LinkedIn</a>
-        </div>
-        <p><span id="local-time">--:--</span> in Morocco</p>
-      </footer>
     </section>
   </main>
+
+  <footer class="page-footer label">
+    <p>© <span id="year">2026</span> El Houssaine Izem</p>
+    <p><span id="local-time">--:--</span> in Morocco</p>
+    <p class="footer-links"><a href="mailto:izem.hsn@gmail.com?subject=Hiring%3A%20full-stack%20developer%20role">Email</a> <a href="https://github.com/izemhsn" rel="me">GitHub</a> <a href="https://www.linkedin.com/in/izemhsn" rel="me">LinkedIn</a></p>
+  </footer>
 </body>
 </html>

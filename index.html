@@ -27,15 +27,16 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/archivo-v25-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-v24-latin-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"El Houssaine Izem","url":"https://izemhsn.com/","image":"https://izemhsn.com/og-image.png","email":"mailto:izem.hsn@gmail.com","jobTitle":"Full-stack developer","description":"Full-stack developer, web and mobile, with nearly six years building production apps for a German B2B SaaS point-of-sale platform. TypeScript, JavaScript, Vue.js, Nuxt.js, Node.js, Express, React Native, Flutter, WordPress.","address":{"@type":"PostalAddress","addressLocality":"Fes","addressRegion":"Fès-Meknès","addressCountry":"MA"},"sameAs":["https://github.com/izemhsn","https://www.linkedin.com/in/izemhsn"],"knowsAbout":["TypeScript","JavaScript","Dart","Vue.js","Nuxt.js","Node.js","Express","React Native","Flutter","PostgreSQL","MySQL","REST APIs","WebSockets","Vite","Docker","WordPress"],"knowsLanguage":["Arabic","English","French"],"alumniOf":{"@type":"EducationalOrganization","name":"Specialized Institute of Applied Technology (ISTA) Ifrane"}}</script>
   <script src="script.js" defer></script>
 </head>
-<body>
+<body class="page">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <a class="brand" href="./">izemhsn.com<span class="sr-only">, home</span></a>
+    <a class="brand" href="./">izemhsn<span class="brand-dot" aria-hidden="true">.</span><span class="sr-only">, home</span></a>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="menu-label">Menu</span>
@@ -45,655 +46,425 @@
     <nav class="site-nav" id="site-nav" aria-label="Sections">
       <a href="#experience">Experience</a>
       <a href="#work">Work</a>
+      <a href="#services">Services</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
 
-    <p class="availability"><span class="status-dot" aria-hidden="true"></span>Available now</p>
+    <a class="availability" href="#contact"><span class="status-dot" aria-hidden="true"></span>Available now</a>
   </header>
 
   <main id="main" tabindex="-1">
     <!-- Hero -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-meta">
-        <p>Web &amp; mobile<br>Open to full-time or part-time roles</p>
-        <p class="hero-where">Based in Fes (Fez), Morocco<br>Open to remote &amp; relocation</p>
+    <section class="intro" id="top" aria-labelledby="hero-title">
+      <div class="intro-meta label">
+        <p>Web and mobile<br>Open to full-time or part-time roles</p>
+        <p>Based in Fes (Fez), Morocco<br>Open to remote and relocation</p>
       </div>
 
-      <h1 id="hero-title" class="hero-title">
-        <span class="title-kicker">El Houssaine Izem, full-stack developer</span>
-        <span class="title-line"><span>I ship</span></span>
-        <span class="title-line title-line--offset"><span>web +</span></span>
-        <span class="title-line title-line--outline"><span>mobile<b class="title-dot">.</b></span></span>
-      </h1>
+      <div class="intro-main">
+        <h1 id="hero-title">
+          <span class="label">El Houssaine Izem, full-stack developer</span>
+          <span class="intro-title">I ship<br><span class="intro-offset">web +</span><br><span class="intro-outline">mobile</span>.</span>
+        </h1>
 
-      <div class="hero-bottom">
-        <p>I’m El Houssaine Izem. For nearly six years at 3POS, a German point-of-sale platform, I shipped live kitchen displays, ordering kiosks, an admin portal and five iOS and Android apps in Vue, Nuxt, TypeScript, React Native and Flutter. On the back end, I built xTremio, a Node.js and Express REST API with 750+ tests.</p>
-        <div class="hero-actions">
-          <a href="mailto:izem.hsn@gmail.com">Email me</a>
-          <a href="assets/El_Houssaine_IZEM_Full-Stack_Developer_Resume.pdf" download>Download résumé</a>
+        <!-- The 3POS apps in 3D, each one a link. Dashed lines show which apps send orders
+             to Kitchen Monitor. It tilts with the mouse (script.js). -->
+        <div class="stage-area">
+          <div class="stage">
+            <div class="stage-shadow" aria-hidden="true"></div>
+            <svg class="stage-wires" viewBox="0 0 40 30" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M8.3 6 L10.4 8.2"/>
+              <path d="M31.7 6.5 L29.6 8.2"/>
+              <path d="M8.3 22.5 L10.4 14.9"/>
+              <path d="M31.7 22.5 L29.6 14.9"/>
+              <circle cx="10.4" cy="8.2" r=".2"/>
+              <circle cx="29.6" cy="8.2" r=".2"/>
+              <circle cx="10.4" cy="14.9" r=".2"/>
+              <circle cx="29.6" cy="14.9" r=".2"/>
+            </svg>
+
+            <a class="device device--kitchen" href="work/kitchen-monitor/" aria-label="Kitchen Monitor case study">
+              <div class="device-float">
+                <div class="device-frame device-frame--kitchen">
+                  <div class="kt-bar"><b>Kitchen Monitor</b><span><i></i>4 open</span></div>
+                  <div class="kt-grid">
+                    <div class="kt kt--late"><div class="kt-head"><span>#214</span><span>08:42</span></div><div class="kt-body"><div class="kt-where">Kiosk</div><div>2× Burger</div><div>1× Fries</div></div></div>
+                    <div class="kt kt--wait"><div class="kt-head"><span>#215</span><span>04:10</span></div><div class="kt-body"><div class="kt-where">TableBee</div><div>3× Mint tea</div><div>2× Msemen</div></div></div>
+                    <div class="kt kt--wait"><div class="kt-head"><span>#216</span><span>01:35</span></div><div class="kt-body"><div class="kt-where">LocalBee</div><div>1× Margherita</div><div>1× Mixed grill</div></div></div>
+                    <div class="kt kt--new"><div class="kt-head"><span>#217</span><span>00:20</span></div><div class="kt-body"><div class="kt-where">PlaceBee</div><div>Pre-order</div><div>4× Tagine</div></div></div>
+                  </div>
+                </div>
+                <div class="device-name">Kitchen Monitor</div>
+              </div>
+            </a>
+
+            <a class="device device--kiosk" href="work/kiosk-tablebee/" aria-label="Kiosk and TableBee case study">
+              <div class="device-float">
+                <div class="device-frame device-frame--tablet">
+                  <div class="mini-kiosk-title">Order here</div>
+                  <div class="mini-kiosk-tiles"><span>Burgers</span><span>Wraps</span><span>Sides</span><span>Drinks</span></div>
+                  <div class="mini-kiosk-pay">Pay 21.80€</div>
+                </div>
+                <div class="device-name">Kiosk</div>
+              </div>
+            </a>
+
+            <a class="device device--localbee" href="work/localbee/" aria-label="LocalBee case study">
+              <div class="device-float">
+                <div class="device-frame device-frame--phone">
+                  <div class="mini-title">LocalBee</div>
+                  <div class="mini-note">Delivery, 25 min</div>
+                  <div class="mini-line mini-line--first"><span>Margherita</span><span>8.90</span></div>
+                  <div class="mini-line"><span>Mixed grill</span><span>12.90</span></div>
+                  <div class="mini-button mini-button--honey">Order · 21.80€</div>
+                </div>
+                <div class="device-name">LocalBee</div>
+              </div>
+            </a>
+
+            <a class="device device--tablebee" href="work/kiosk-tablebee/" aria-label="TableBee and Kiosk case study">
+              <div class="device-float">
+                <div class="device-frame device-frame--phone">
+                  <div class="mini-title">Table 7</div>
+                  <div class="mini-note">Scanned the table QR</div>
+                  <div class="mini-line mini-line--first"><span>Mint tea</span><span>×3</span></div>
+                  <div class="mini-line"><span>Msemen</span><span>×2</span></div>
+                  <div class="mini-button mini-button--blue">Send to kitchen</div>
+                </div>
+                <div class="device-name">TableBee</div>
+              </div>
+            </a>
+
+            <a class="device device--placebee" href="work/placebee/" aria-label="PlaceBee reservations case study">
+              <div class="device-float">
+                <div class="device-frame device-frame--tablet device-frame--stack">
+                  <div class="mini-title">Book a table</div>
+                  <div class="mini-note">Sat 19 Dec, 4 guests</div>
+                  <div class="mini-slots"><span>19:00</span><span class="is-picked">20:00</span><span>21:00</span></div>
+                  <div class="mini-note">Pre-order: 4× Tagine</div>
+                  <div class="mini-button mini-button--ink">Confirm</div>
+                </div>
+                <div class="device-name">PlaceBee</div>
+              </div>
+            </a>
+
+            <!-- Set apart: the scanner sends nothing to the kitchen, so it has no line. -->
+            <a class="device device--scanner" href="work/eventbee-scanner/" aria-label="EventBee Ticket scanner case study">
+              <div class="device-float">
+                <div class="device-frame device-frame--phone device-frame--gate">
+                  <div class="mini-note">EventBee, Gate B</div>
+                  <svg viewBox="0 0 21 21" aria-hidden="true"><path d="M0 0h7v7H0zM2 2v3h3V2zM14 0h7v7h-7zm2 2v3h3V2zM0 14h7v7H0zm2 2v3h3v-3zM9 0h2v2H9zm0 4h3v2H9zm0 4h2v3H9zm4 1h3v2h-3zm5 0h3v3h-3zM9 13h3v2H9zm4 0h2v4h-2zm4 1h4v2h-4zm-8 4h3v3H9zm8 1h4v2h-4z"/></svg>
+                  <div class="mini-ok">✓ Checked in</div>
+                </div>
+                <div class="device-name">Ticket scanner</div>
+              </div>
+            </a>
+          </div>
         </div>
-        <a class="round-link" href="#experience" aria-label="Jump to experience">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
-        </a>
+      </div>
+
+      <div class="intro-bottom">
+        <p>I’m El Houssaine Izem. For nearly six years at 3POS, a German point-of-sale platform, I shipped live kitchen displays, ordering kiosks, an admin portal and five iOS and Android apps. On the back end, I built xTremio, a Node.js and Express API with 750+ tests.</p>
+        <div class="pills">
+          <a class="pill" href="mailto:izem.hsn@gmail.com?subject=Hiring%3A%20full-stack%20developer%20role">Email me</a>
+          <a class="pill pill--outline" href="assets/El_Houssaine_IZEM_Full-Stack_Developer_Resume.pdf" download>Download résumé</a>
+        </div>
       </div>
     </section>
 
-    <!-- Experience -->
-    <section class="experience section" id="experience" aria-labelledby="experience-title">
-      <div class="section-heading">
-        <p class="section-meta">Jan 2021 – Oct 2026<br>Germany, remote from Morocco</p>
-        <div>
+    <!-- Experience (short) -->
+    <section class="band band--white" id="experience" aria-labelledby="experience-title">
+      <div class="split">
+        <p class="label">Jan 2021 – Oct 2026<br>Germany, remote from Morocco</p>
+        <div class="stack">
           <h2 id="experience-title">Nearly six years at 3POS.</h2>
-          <p class="section-lede">Front-end and mobile developer. 3POS is a B2B point-of-sale platform serving 1,200+ restaurants, shops and venues. The apps below are used every day by staff and their customers.</p>
-          <ul class="lede-points" role="list">
-            <li><span>Ownership</span>Made the architecture and tooling decisions for each product, from frameworks and state management to build setup.</li>
-            <li><span>Teamwork</span>Worked across teams in Agile/Scrum sprints with back-end developers, UI designers and product owners to plan and ship features.</li>
-            <li><span>Mentoring</span>Mentored a new developer through the products and their main workflows.</li>
+          <p class="lede">Front-end and mobile developer. 3POS is a B2B point-of-sale platform serving 1,200+ restaurants, shops and venues. The apps I built are used every day by staff and their customers.</p>
+          <dl class="facts">
+            <div><dt class="label">Ownership</dt><dd>Made the architecture and tooling decisions for each product.</dd></div>
+            <div><dt class="label">Teamwork</dt><dd>Shipped in Scrum sprints with back-end, design and product.</dd></div>
+            <div><dt class="label">Mentoring</dt><dd>Mentored a new developer through the products and workflows.</dd></div>
+          </dl>
+          <ul class="stats" role="list">
+            <li><strong>10+</strong><span>Vue and Nuxt business apps</span></li>
+            <li><strong>5</strong><span>apps on the App Store and Google Play</span></li>
+            <li><strong>1,200+</strong><span>venues on the platform</span></li>
           </ul>
+          <a class="pill pill--outline-ink" href="experience/">See full experience</a>
         </div>
       </div>
-
-      <div class="experience-group">
-        <div class="group-heading">
-          <h3>Web apps</h3>
-          <p>Vue / Nuxt / TypeScript</p>
-        </div>
-        <ul class="rows" role="list">
-          <li class="row" id="admin-portal">
-            <h4>Admin portal</h4>
-            <div class="row-body"><p>A self-service portal for 3POS customers and staff, which I built as the main developer. Customers order modules, pay through Stripe, manage their subscriptions and download PDF invoices, and role-based access decides what each account type sees. It <strong>sped up customer onboarding</strong>.</p></div>
-            <p class="row-stack">Nuxt, TypeScript, Pinia, Nuxt i18n, VeeValidate, Zod, Stripe, REST APIs</p>
-          </li>
-          <li class="row" id="kitchen-monitor">
-            <h4>Kitchen Monitor</h4>
-            <div class="row-body">
-              <p>A real-time Vue app that streams live orders over WebSockets from the POS and online channels to kitchen screens across customer venues.</p>
-              <p>I led its migration from Vue 2 to Vue 3, which improved rendering performance by <strong>30%</strong>.</p>
-            </div>
-            <p class="row-stack">Vue 3, TypeScript, Vuetify, WebSockets, REST APIs</p>
-          </li>
-          <li class="row" id="pickup-monitor">
-            <h4>Pickup Monitor</h4>
-            <div class="row-body"><p>A real-time Vue app that streams live orders over WebSockets from the POS and online channels to pickup screens across customer venues.</p></div>
-            <p class="row-stack">Vue, JavaScript, Vuetify, WebSockets, REST APIs</p>
-          </li>
-          <li class="row" id="cashier">
-            <h4>3POS point of sale</h4>
-            <div class="row-body"><p>The point-of-sale app <strong>used by 1,000+ businesses</strong>, from taking payments to running the back office. I fixed production issues and shipped gift cards, tips and discounts at the checkout, plus stock, invoices and sales analytics behind it, and cut its load times.</p></div>
-            <p class="row-stack">Vue, JavaScript, Vuetify, Vuex, Bootstrap, IndexedDB, Mollie, REST APIs</p>
-          </li>
-          <li class="row" id="ordering">
-            <h4>Kiosk and TableBee QR ordering</h4>
-            <div class="row-body"><p>Two self-service ordering apps: a kiosk for fast-food restaurants, and TableBee, where diners scan a QR code at their table to order and pay. I built TableBee’s first menu, cart and checkout, and later its all-you-can-eat mode and Mollie payments. Together they <strong>handled 40% of orders</strong>, which took pressure off the counter and turned tables faster.</p></div>
-            <p class="row-stack">Vue, JavaScript, TypeScript, Vuetify, Vuex, Socket.IO, Mollie, REST APIs</p>
-          </li>
-          <li class="row" id="online-ordering">
-            <h4>LocalBee online ordering</h4>
-            <div class="row-body"><p>LocalBee, an online ordering web app for restaurant delivery and pickup that I’ve worked on since its first version. Diners order, pay with PayPal or Mollie and follow their order on a tracking page, and every order goes straight to the restaurant’s POS and Kitchen Monitor. It <strong>improved order accuracy</strong> for staff and customers.</p></div>
-            <p class="row-stack">Vue, JavaScript, Vuetify, Vuex, Vue I18n, PWA, Mollie, REST APIs</p>
-          </li>
-          <li class="row" id="reservations">
-            <h4>PlaceBee table reservations</h4>
-            <div class="row-body"><p>PlaceBee, a table reservation web app for restaurants that I built as the main developer. Guests pick a free time and table, pre-order dishes and get a QR-code receipt they can save as a PDF or add to their calendar. Real-time availability <strong>prevents double bookings</strong>.</p></div>
-            <p class="row-stack">Vue, JavaScript, Vuetify, Vuex, Vue I18n, REST APIs</p>
-          </li>
-          <li class="row" id="wordpress">
-            <h4>Product websites</h4>
-            <div class="row-body"><p>Launched and maintained seven responsive WordPress marketing and help-center sites for the company’s products, including <a href="https://www.3pos.de/">3pos.de</a> and <a href="https://www.localbee.de/">localbee.de</a>.</p></div>
-            <p class="row-stack">WordPress, Elementor</p>
-          </li>
-        </ul>
-      </div>
-
-      <div class="experience-group">
-        <div class="group-heading">
-          <h3>Mobile apps</h3>
-          <p>React Native / Flutter / iOS / Android</p>
-        </div>
-        <p class="group-note">I delivered five cross-platform iOS and Android apps, from features and native modules to App Store and Google Play releases.</p>
-        <ul class="rows" role="list">
-          <li class="row" id="event-scanner">
-            <h4>EventBee Ticket Scanner</h4>
-            <div class="row-body"><p>Ticket scanning for check-in and check-out at stadiums and event venues. It <strong>cut attendee wait times by 50%</strong>. Available on <a href="https://play.google.com/store/apps/details?id=com.eventbeescanner">Google Play</a>.</p></div>
-            <p class="row-stack">React Native</p>
-          </li>
-          <li class="row" id="stock-taking">
-            <h4>Stock Taking</h4>
-            <div class="row-body"><p>Barcode-based inventory counting that replaced manual entry and made stock levels more accurate.</p></div>
-            <p class="row-stack">React Native</p>
-          </li>
-          <li class="row" id="price-check">
-            <h4>Price Check</h4>
-            <div class="row-body"><p>Scan an EAN barcode, see the price instantly. It <strong>cut pricing errors by 20%</strong>.</p></div>
-            <p class="row-stack">Flutter</p>
-          </li>
-          <li class="row" id="controller">
-            <h4>Controller</h4>
-            <div class="row-body"><p>Dashboards that show owners their sales and system data in real time.</p></div>
-            <p class="row-stack">Flutter</p>
-          </li>
-          <li class="row" id="time-tracking">
-            <h4>Time Tracking</h4>
-            <div class="row-body"><p>Features for the app managers use to track work hours and manage staff shifts.</p></div>
-            <p class="row-stack">Flutter</p>
-          </li>
-        </ul>
-      </div>
-
-      <ul class="impact-grid" role="list" aria-label="Measured results">
-        <li><strong>10+</strong><span>Vue and Nuxt business apps built and maintained</span></li>
-        <li><strong>50%</strong><span>Shorter waits at event gates</span></li>
-        <li><strong>40%</strong><span>Of orders placed through the kiosk and TableBee</span></li>
-        <li><strong>30%</strong><span>Faster rendering after the Vue 3 migration</span></li>
-        <li><strong>20%</strong><span>Fewer pricing errors in shops</span></li>
-        <li><strong>5</strong><span>Apps shipped to the App Store and Google Play</span></li>
-      </ul>
     </section>
 
-    <!-- Selected work -->
-    <section class="work section" id="work" aria-labelledby="work-title">
-      <div class="section-heading">
-        <p class="section-meta">3POS products<br>9 of the 10+ I shipped</p>
-        <h2 id="work-title">Screens staff use<br>every shift.</h2>
-      </div>
-
-      <div class="work-group">
-        <div class="group-heading">
-          <h3 id="work-web">Web apps</h3>
-          <p>Vue / Nuxt / TypeScript</p>
-        </div>
-        <div class="projects">
-        <!-- 1. Kitchen Monitor: a working demo, not a link -->
-        <article class="project project--live" aria-labelledby="p-kds">
-          <div class="project-visual project-visual--kds">
-            <div class="tablet">
-              <section class="kds" aria-label="Kitchen Monitor demo">
-                <div class="kds-bar">
-                  <span class="kds-name">Kitchen Monitor</span>
-                  <span class="kds-meta">
-                    <span class="kds-live"><span class="live-dot" aria-hidden="true"></span><span class="kds-open">4 open</span></span>
-                  </span>
-                </div>
-                <ul class="kds-orders" role="list">
-                  <li class="order" data-state="late"><button type="button" class="order-btn"><span class="order-head"><span>#214</span><span class="order-time">08:42</span></span><span class="order-where">Table 5</span><span class="order-items"><span>2× Smash burger</span><span>1× Fries, no salt</span><span>1× Mint tea</span></span></button></li>
-                  <li class="order" data-state="cooking"><button type="button" class="order-btn"><span class="order-head"><span>#215</span><span class="order-time">04:10</span></span><span class="order-where">Pickup</span><span class="order-items"><span>1× Chicken wrap</span><span>1× Lemonade</span></span></button></li>
-                  <li class="order" data-state="new"><button type="button" class="order-btn"><span class="order-head"><span>#216</span><span class="order-time">01:35</span></span><span class="order-where">QR, table 12</span><span class="order-items"><span>3× Mint tea</span><span>2× Msemen</span></span></button></li>
-                  <li class="order" data-state="new"><button type="button" class="order-btn"><span class="order-head"><span>#217</span><span class="order-time">00:20</span></span><span class="order-where">Online, delivery</span><span class="order-items"><span>2× Margherita</span><span>1× Caesar salad</span></span></button></li>
-                </ul>
-              </section>
-            </div>
-            <p class="kds-hint">A small working copy of the screen I built. Tap an order to mark it done.</p>
-            <p class="sr-only kds-status" aria-live="polite"></p>
-          </div>
-          <div class="project-info">
-            <h4 id="p-kds"><a href="#kitchen-monitor">Kitchen Monitor</a></h4>
-            <p>Live orders from POS and online channels</p>
-            <p>Vue 3 / TypeScript / WebSockets</p>
-          </div>
-        </article>
-
-        <!-- 2. Admin portal: a working demo, tabs switch the table -->
-        <article class="project project--live" aria-labelledby="p-admin">
-          <div class="project-visual project-visual--admin">
-            <div class="browser-frame">
-              <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><b>3POS Management</b></div>
-              <div class="admin-ui">
-                <div class="admin-side">
-                  <span class="admin-brand" aria-hidden="true">3POS Management</span>
-                  <!-- As in the real portal, the role decides which sections the sidebar shows. -->
-                  <div class="admin-role" role="group" aria-label="View the portal as">
-                    <button type="button" aria-pressed="true" data-role="admin">Admin</button>
-                    <button type="button" aria-pressed="false" data-role="customer">Customer</button>
-                  </div>
-                  <div class="admin-tabs" role="tablist" aria-label="Admin portal demo" aria-orientation="vertical">
-                    <button type="button" role="tab" id="admin-tab-dashboard" aria-controls="admin-rows" aria-selected="true" data-tab="dashboard" data-roles="admin customer">Dashboard</button>
-                    <button type="button" role="tab" id="admin-tab-systems" aria-controls="admin-rows" aria-selected="false" tabindex="-1" data-tab="systems" data-roles="admin customer">Systems</button>
-                    <button type="button" role="tab" id="admin-tab-orders" aria-controls="admin-rows" aria-selected="false" tabindex="-1" data-tab="orders" data-roles="admin customer">Orders</button>
-                    <button type="button" role="tab" id="admin-tab-invoices" aria-controls="admin-rows" aria-selected="false" tabindex="-1" data-tab="invoices" data-roles="admin customer">Invoices</button>
-                    <button type="button" role="tab" id="admin-tab-subscriptions" aria-controls="admin-rows" aria-selected="false" tabindex="-1" data-tab="subscriptions" data-roles="admin customer">Subscriptions</button>
-                    <button type="button" role="tab" id="admin-tab-mail-storage" aria-controls="admin-rows" aria-selected="false" tabindex="-1" data-tab="mail-storage" data-roles="admin">Mail storage</button>
-                    <button type="button" role="tab" id="admin-tab-companies" aria-controls="admin-rows" aria-selected="false" tabindex="-1" data-tab="companies" data-roles="admin">Companies</button>
-                    <button type="button" role="tab" id="admin-tab-products" aria-controls="admin-rows" aria-selected="false" tabindex="-1" data-tab="products" data-roles="admin">Products</button>
-                    <button type="button" role="tab" id="admin-tab-discounts" aria-controls="admin-rows" aria-selected="false" tabindex="-1" data-tab="discounts" data-roles="admin">Discounts</button>
-                    <button type="button" role="tab" id="admin-tab-users" aria-controls="admin-rows" aria-selected="false" tabindex="-1" data-tab="users" data-roles="admin customer">Users</button>
-                  </div>
-                </div>
-                <div class="admin-table">
-                  <div class="admin-head" aria-hidden="true"><strong class="admin-title">Dashboard</strong><small class="admin-scope">All companies</small></div>
-                  <div class="admin-rows" id="admin-rows" role="tabpanel" aria-labelledby="admin-tab-dashboard">
-                    <p><span>Systems</span><span>Active</span><b>148</b></p>
-                    <p><span>Subscriptions</span><span>Active</span><b>212</b></p>
-                    <p><span>Companies</span><span>Customer</span><b>96</b></p>
-                    <p><span>Orders</span><span>Ordered</span><b>6</b></p>
-                    <p><span>Invoices</span><span class="is-warn">Due</span><b>3</b></p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <p class="demo-hint">A small working copy of the portal. Switch between admin and customer to see what each one manages.</p>
-          </div>
-          <div class="project-info">
-            <h4 id="p-admin"><a href="#admin-portal">Admin portal</a></h4>
-            <p>Self-service billing for customers, full control for admins</p>
-            <p>Nuxt / TypeScript / Pinia / Zod</p>
-          </div>
-        </article>
-
-        <!-- 3. Web POS cashier: a working demo, tap items to build an order, then pay -->
-        <article class="project project--live" aria-labelledby="p-pos">
-          <div class="project-visual project-visual--pos">
-            <div class="cashier-frame">
-              <div class="cashier-menu">
-                <div class="cashier-top" aria-hidden="true"><b>3POS</b><span>Cashier / Table 12</span></div>
-                <div class="cashier-items" role="group" aria-label="Menu items">
-                  <button type="button" data-name="Burger" data-price="11.50">Burger</button>
-                  <button type="button" data-name="Pizza" data-price="9.90">Pizza</button>
-                  <button type="button" data-name="Salad" data-price="8.50">Salad</button>
-                  <button type="button" data-name="Fries" data-price="4.50">Fries</button>
-                  <button type="button" data-name="Cola" data-price="3.00">Cola</button>
-                  <button type="button" data-name="Water" data-price="2.00">Water</button>
-                  <button type="button" data-name="Wrap" data-price="8.00">Wrap</button>
-                  <button type="button" data-name="Coffee" data-price="2.80">Coffee</button>
-                  <button type="button" data-name="Tiramisu" data-price="4.50">Tiramisu</button>
-                </div>
-              </div>
-              <div class="cashier-ticket">
-                <small id="cashier-ticket-title">Current order</small>
-                <ul class="cashier-lines" role="list" aria-labelledby="cashier-ticket-title">
-                  <li><span>2 × Burger</span><b>23.00</b></li>
-                  <li><span>1 × Fries</span><b>4.50</b></li>
-                  <li><span>2 × Cola</span><b>6.00</b></li>
-                </ul>
-                <button type="button" class="cashier-pay">Pay 33.50</button>
-              </div>
-            </div>
-            <p class="demo-hint">A small working copy of the till. Tap items to add them to the order, then pay.</p>
-            <p class="sr-only cashier-status" aria-live="polite"></p>
-          </div>
-          <div class="project-info">
-            <h4 id="p-pos"><a href="#cashier">Web POS cashier</a></h4>
-            <p>The till restaurant staff use all shift</p>
-            <p>Code splitting / Lazy loading / Caching</p>
-          </div>
-        </article>
-
-        <!-- 4. LocalBee ordering: a working demo, add dishes, order, then follow the order -->
-        <article class="project project--live" aria-labelledby="p-lbapp">
-          <div class="project-visual project-visual--lbapp">
-            <div class="lb-frame">
-              <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><b>LocalBee</b></div>
-              <section class="lb-screen" aria-label="LocalBee ordering demo">
-                <div class="lb-top">
-                  <p aria-hidden="true"><b>Pizza Nova</b><span>Pizza, tagines and salads</span></p>
-                  <div class="lb-mode" role="group" aria-label="Order type">
-                    <button type="button" aria-pressed="true" data-mode="delivery">Delivery</button>
-                    <button type="button" aria-pressed="false" data-mode="pickup">Pickup</button>
-                  </div>
-                </div>
-                <div class="lb-menu">
-                  <ul class="lb-items" role="list">
-                    <li><span><b>Margherita</b><small>8.90</small></span><button type="button" data-name="Margherita" data-price="8.90" aria-label="Add Margherita">+</button></li>
-                    <li><span><b>Chicken tagine</b><small>12.90</small></span><button type="button" data-name="Chicken tagine" data-price="12.90" aria-label="Add Chicken tagine">+</button></li>
-                    <li><span><b>Caesar salad</b><small>7.50</small></span><button type="button" data-name="Caesar salad" data-price="7.50" aria-label="Add Caesar salad">+</button></li>
-                    <li><span><b>Mint tea</b><small>2.50</small></span><button type="button" data-name="Mint tea" data-price="2.50" aria-label="Add Mint tea">+</button></li>
-                  </ul>
-                  <div class="lb-cart">
-                    <small>Your order</small>
-                    <ul class="lb-lines" role="list">
-                      <li><span>1 × Margherita</span><span>8.90</span></li>
-                      <li><span>1 × Chicken tagine</span><span>12.90</span></li>
-                    </ul>
-                    <button type="button" class="lb-order">Order · 2 items · 21.80</button>
-                  </div>
-                </div>
-                <div class="lb-track" hidden>
-                  <small class="lb-track-id">Order #5120</small>
-                  <strong class="lb-track-now">Received</strong>
-                  <p class="lb-track-sum">2 items · 21.80 · Delivery</p>
-                  <ol class="lb-steps">
-                    <li>Received</li>
-                    <li>Preparing</li>
-                    <li class="lb-last">On the way</li>
-                  </ol>
-                  <button type="button" class="lb-again">New order</button>
-                </div>
-              </section>
-            </div>
-            <p class="demo-hint">A small working copy of the ordering page. Add dishes, then order to follow it live.</p>
-            <p class="sr-only lb-status" aria-live="polite"></p>
-          </div>
-          <div class="project-info">
-            <h4 id="p-lbapp"><a href="#online-ordering">LocalBee ordering</a></h4>
-            <p>Delivery and pickup ordering for restaurants</p>
-            <p>Vue / Vuex / Vue I18n / PWA</p>
-          </div>
-        </article>
-
-        <!-- 5. PlaceBee reservations: a working demo, pick guests, day and time, then book -->
-        <article class="project project--live" aria-labelledby="p-placebee">
-          <div class="project-visual project-visual--placebee">
-            <div class="pb-frame">
-              <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><b>PlaceBee</b></div>
-              <section class="pb-ui" aria-label="PlaceBee reservation demo">
-                <!-- The real app's six steps. The demo covers steps 1 and 2, then the confirmation. -->
-                <ol class="pb-steps" aria-hidden="true">
-                  <li class="is-done">Guests</li>
-                  <li class="is-current">Date and time</li>
-                  <li>Table</li>
-                  <li>Dishes</li>
-                  <li>Details</li>
-                  <li>Done</li>
-                </ol>
-                <div class="pb-main">
-                  <!-- Step 1: reservation type and number of guests -->
-                  <div class="pb-guests-step" hidden>
-                    <p class="pb-title">Number of guests</p>
-                    <div class="pb-field">
-                      <small id="pb-type-label">Reservation type</small>
-                      <p class="pb-type" aria-labelledby="pb-type-label">Dinner</p>
-                    </div>
-                    <div class="pb-field">
-                      <small id="pb-guests-label">Guests</small>
-                      <div class="pb-guests" role="group" aria-labelledby="pb-guests-label">
-                        <button type="button" data-step="-1" aria-label="Fewer guests">−</button>
-                        <output class="pb-guests-count" aria-live="polite">4</output>
-                        <button type="button" data-step="1" aria-label="More guests">+</button>
-                      </div>
-                    </div>
-                    <button type="button" class="pb-next">Next: date and time</button>
-                  </div>
-                  <!-- Step 2: date and time -->
-                  <div class="pb-form">
-                    <div class="pb-head">
-                      <p class="pb-title">Date and time</p>
-                      <button type="button" class="pb-back"><span class="pb-back-guests">4 guests</span> · Change</button>
-                    </div>
-                    <div class="pb-field">
-                      <small id="pb-day-label">Day</small>
-                      <div class="pb-days" role="group" aria-labelledby="pb-day-label">
-                        <button type="button" aria-pressed="false" data-day="fri">Fri 12</button>
-                        <button type="button" aria-pressed="true" data-day="sat">Sat 13</button>
-                        <button type="button" aria-pressed="false" data-day="sun">Sun 14</button>
-                      </div>
-                    </div>
-                    <div class="pb-field">
-                      <small id="pb-time-label">Time</small>
-                      <div class="pb-times" role="group" aria-labelledby="pb-time-label">
-                        <button type="button" aria-pressed="false" data-time="18:00">18:00</button>
-                        <button type="button" aria-pressed="false" data-time="18:30" disabled>Full</button>
-                        <button type="button" aria-pressed="false" data-time="19:00">19:00</button>
-                        <button type="button" aria-pressed="false" data-time="19:30" disabled>Full</button>
-                        <button type="button" aria-pressed="true" data-time="20:00">20:00</button>
-                        <button type="button" aria-pressed="false" data-time="20:30" disabled>Full</button>
-                      </div>
-                    </div>
-                    <button type="button" class="pb-book">Book · Sat 13, 20:00</button>
-                  </div>
-                  <div class="pb-receipt" hidden>
-                    <svg viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true">
-                      <path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z" fill="currentColor"/>
-                      <path d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z" fill="#f7f5ee"/>
-                      <path d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 1h3v2H8zM9 4h2v3H9zM0 9h3v2H0zM4 8h3v2H4zM8 8h5v2H8zM14 9h2v3h-2zM17 8h4v2h-4zM2 12h4v1H2zM8 11h2v3H8zM11 12h2v2h-2zM18 12h3v2h-3zM8 15h3v2H8zM12 15h4v2h-4zM17 16h2v3h-2zM9 18h3v3H9zM13 19h3v2h-3zM19 19h2v2h-2z" fill="currentColor"/>
-                    </svg>
-                    <div>
-                      <small class="pb-ref">Booking PB-2318</small>
-                      <strong class="pb-when">4 guests, Sat 13, 20:00</strong>
-                      <p class="pb-extras" aria-hidden="true"><span>PDF</span><span>Add to calendar</span></p>
-                      <button type="button" class="pb-again">New booking</button>
-                    </div>
-                  </div>
-                </div>
-              </section>
-            </div>
-            <p class="demo-hint">A small working copy of the booking page. Full slots can’t be booked. Change the guests to see that large groups only fit some times.</p>
-            <p class="sr-only pb-status" aria-live="polite"></p>
-          </div>
-          <div class="project-info">
-            <h4 id="p-placebee"><a href="#reservations">PlaceBee</a></h4>
-            <p>Table booking with dish pre-ordering</p>
-            <p>Vue / Vuex / Vuetify / Vue I18n</p>
-          </div>
-        </article>
-
+    <!-- Work -->
+    <section class="band band--blue" id="work" aria-labelledby="work-title">
+      <div class="split">
+        <p class="label">3POS products<br>10 of the 10+ I shipped</p>
+        <div>
+          <h2 id="work-title">What I built at 3POS.</h2>
+          <p class="work-note">All ten products below are my work at 3POS, a German point-of-sale platform, used by restaurants, shops and venues every shift. A note on the visuals: my contract keeps product screenshots private, so each project is shown as a simplified recreation that stays close to the real screen.</p>
         </div>
       </div>
 
-      <div class="work-group">
-        <div class="group-heading">
-          <h3 id="work-mobile">Mobile apps</h3>
-          <p>React Native / Flutter / iOS / Android</p>
-        </div>
-        <div class="projects">
-        <!-- 6. Event Scanner: a working demo, tap the code to scan -->
-        <article class="project project--live" aria-labelledby="p-scan">
-          <div class="project-visual project-visual--scan">
-            <div class="price-copy">
-              <small aria-hidden="true">QR ticket check-in</small>
-              <strong aria-hidden="true">Scan in.<br>Scan out.</strong>
-              <span>Check-in and check-out at stadiums and event venues. <span class="demo-hint">Tap the code to scan a ticket.</span></span>
-            </div>
-            <div class="phone">
-              <div class="phone-screen">
-                <p class="ph-top" aria-hidden="true"><span>Event Scanner</span><span>Gate B</span></p>
-                <button type="button" class="ph-frame" aria-label="Scan the next ticket">
-                  <svg viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true">
-                    <path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z" fill="currentColor"/>
-                    <path d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z" fill="#f4f3ef"/>
-                    <path d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h2v2H8zM11 1h2v3h-2zM8 3h2v2H8zM9 6h3v2H9zM0 8h2v2H0zM3 8h3v1H3zM7 9h2v3H7zM10 9h4v2h-4zM15 8h2v2h-2zM18 9h3v2h-3zM1 11h4v2H1zM12 12h3v2h-3zM16 12h2v3h-2zM19 12h2v2h-2zM8 13h3v2H8zM9 16h2v3H9zM12 15h3v2h-3zM13 18h4v3h-4zM18 16h3v2h-3zM19 19h2v2h-2zM8 19h3v2H8z" fill="currentColor"/>
-                  </svg>
-                  <i class="ph-laser" aria-hidden="true"></i>
-                </button>
-                <div class="ph-result" data-state="in" role="status">
-                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
-                  <span><strong>Checked in</strong> <span class="ph-ticket">Ticket 4471, Main stand</span></span>
-                </div>
-                <p class="ph-count" aria-hidden="true"><strong>1,284</strong> scanned today</p>
-              </div>
-            </div>
-          </div>
-          <div class="project-info">
-            <h4 id="p-scan"><a href="#event-scanner">EventBee Ticket Scanner</a></h4>
-            <p>iOS &amp; Android ticket scanning</p>
-            <p>React Native / Native modules</p>
+      <div class="card-group">
+        <div class="card-group-head"><h3 id="work-web">Web apps</h3><p class="label">6 projects / Vue / Nuxt / TypeScript</p></div>
+        <div class="cards">
+        <article class="card card--wide">
+          <div class="card-shot card-shot--sky"><img src="assets/shots/kitchen-monitor.jpg" alt="Kitchen Monitor screen with twelve open orders, coloured by how long they have waited" width="1444" height="760" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <div class="card-head"><h4><a href="work/kitchen-monitor/">Kitchen Monitor</a></h4><span class="card-result">30% faster rendering</span></div>
+            <p>Live orders streamed over WebSockets from the till and online channels to kitchen screens across restaurants. I led its move from Vue 2 to Vue 3.</p>
+            <p class="label">Vue 3 / TypeScript / WebSockets</p>
+            <span class="card-cta" aria-hidden="true">Read the case study</span>
           </div>
         </article>
-
-        <!-- 7. Price Check: a working demo, tap the barcode to scan -->
-        <article class="project project--live" aria-labelledby="p-price">
-          <div class="project-visual project-visual--price">
-            <div class="price-copy">
-              <small aria-hidden="true">EAN barcode lookup</small>
-              <strong aria-hidden="true">Scan it.<br>Price it.</strong>
-              <span>Instant answers on the shop floor. <span class="demo-hint">Tap the barcode to scan another product.</span></span>
-            </div>
-            <div class="price-phone">
-              <div class="price-screen">
-                <button type="button" class="price-scan" aria-label="Scan the next product"><i aria-hidden="true"></i><small class="price-ean">4 012345 678901</small></button>
-                <div class="price-result" role="status">
-                  <small class="price-name">Iced tea 0.5 L</small>
-                  <strong class="price-value">2.90</strong>
-                </div>
-                <em aria-hidden="true">Price found</em>
-              </div>
-            </div>
-          </div>
-          <div class="project-info">
-            <h4 id="p-price"><a href="#price-check">Price Check</a></h4>
-            <p>iOS &amp; Android price lookup</p>
-            <p>Flutter / Barcode scanning</p>
+        <article class="card">
+          <div class="card-shot card-shot--putty"><img src="assets/shots/admin-portal.jpg" alt="Admin portal dashboard listing systems, subscriptions, companies, orders and invoices" width="1571" height="827" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <div class="card-head"><h4><a href="work/admin-portal/">Admin portal</a></h4><span class="card-result">Faster onboarding</span></div>
+            <p>Customers order modules, pay through Stripe, manage subscriptions and download invoices. Built as main developer.</p>
+            <p class="label">Nuxt / Pinia / Zod / Stripe</p>
+            <span class="card-cta" aria-hidden="true">Read the case study</span>
           </div>
         </article>
-
+        <article class="card">
+          <div class="card-shot card-shot--pink"><img src="assets/shots/web-pos-cashier.jpg" alt="Web POS cashier with menu tiles on the left and the current order on the right" width="1561" height="822" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <div class="card-head"><h4><a href="experience/#cashier">Web POS cashier</a></h4><span class="card-result">Shorter load times</span></div>
+            <p>The till restaurant staff use all shift, used by 1,000+ businesses. I fixed production issues and shipped gift cards, tips and discounts at checkout.</p>
+            <p class="label">Code splitting / Lazy loading / Caching</p>
+            <span class="card-cta" aria-hidden="true">See it in my experience</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-shot card-shot--lime"><img src="assets/shots/kiosk-tablebee.jpg" alt="Self-service kiosk menu next to the TableBee ordering page on a phone" width="1523" height="802" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <div class="card-head"><h4><a href="work/kiosk-tablebee/">Kiosk and TableBee</a></h4><span class="card-result">40% of orders</span></div>
+            <p>A fast-food kiosk and QR table ordering. I built TableBee’s first menu, cart and checkout, then Mollie payments.</p>
+            <p class="label">Vue / Socket.IO / Mollie</p>
+            <span class="card-cta" aria-hidden="true">Read the case study</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-shot card-shot--honey"><img src="assets/shots/localbee-ordering.jpg" alt="LocalBee ordering page with a menu and a cart for delivery or pickup" width="1523" height="802" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <div class="card-head"><h4><a href="work/localbee/">LocalBee ordering</a></h4><span class="card-result">Better order accuracy</span></div>
+            <p>Delivery and pickup ordering that lands straight on the restaurant’s POS and Kitchen Monitor.</p>
+            <p class="label">Vue / Vuex / PWA</p>
+            <span class="card-cta" aria-hidden="true">Read the case study</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-shot card-shot--lilac"><img src="assets/shots/placebee.jpg" alt="PlaceBee booking page with a choice of day and free time slots" width="1523" height="802" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <div class="card-head"><h4><a href="work/placebee/">PlaceBee reservations</a></h4><span class="card-result">No double bookings</span></div>
+            <p>Guests pick a table and time, pre-order dishes and get a QR receipt. Built as main developer.</p>
+            <p class="label">Vue / Vuetify / Vue I18n</p>
+            <span class="card-cta" aria-hidden="true">Read the case study</span>
+          </div>
+        </article>
         </div>
       </div>
 
-      <div class="work-group">
-        <div class="group-heading">
-          <h3 id="work-sites">Websites</h3>
-          <p>WordPress / Elementor</p>
+      <div class="card-group">
+        <div class="card-group-head"><h3 id="work-mobile">Mobile apps</h3><p class="label">2 projects / React Native / Flutter / iOS / Android</p></div>
+        <div class="cards">
+        <article class="card">
+          <div class="card-shot card-shot--lime"><img src="assets/shots/eventbee-scanner.jpg" alt="EventBee Scanner app showing a scanned QR ticket marked as checked in" width="1687" height="888" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <div class="card-head"><h4><a href="work/eventbee-scanner/">EventBee Scanner</a></h4><span class="card-result">50% shorter waits</span></div>
+            <p>Ticket check-in and check-out at stadiums and venues, shipped to iOS and Android with native modules.</p>
+            <p class="label">React Native</p>
+            <span class="card-cta" aria-hidden="true">Read the case study</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-shot card-shot--teal"><img src="assets/shots/price-check.jpg" alt="Price Check app showing a scanned barcode and the price it found" width="1687" height="888" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <div class="card-head"><h4><a href="experience/#price-check">Price Check</a></h4><span class="card-result">20% fewer pricing errors</span></div>
+            <p>Scan an EAN barcode and see the price instantly on the shop floor.</p>
+            <p class="label">Flutter / iOS / Android</p>
+            <span class="card-cta" aria-hidden="true">See it in my experience</span>
+          </div>
+        </article>
         </div>
-        <div class="projects">
-        <!-- 8. 3pos.de -->
-        <article class="project" aria-labelledby="p-site">
-          <a class="project-visual project-visual--web" href="https://www.3pos.de/">
-            <span class="sr-only">Visit the 3pos.de website</span>
-            <div class="web-frame" aria-hidden="true">
-              <div class="web-bar"><span></span><span></span><span></span><b>3pos.de</b></div>
-              <img src="assets/shots/3posde.jpg" alt="3pos.de homepage" width="1280" height="800" loading="lazy" decoding="async">
-            </div>
-            <span class="view-project" aria-hidden="true">Live site ↗</span>
-          </a>
-          <div class="project-info">
-            <h4 id="p-site">3pos.de</h4>
-            <p>Product and marketing website</p>
-            <p>WordPress / Elementor / Responsive design</p>
-          </div>
-        </article>
+      </div>
 
-        <!-- 9. localbee.de -->
-        <article class="project" aria-labelledby="p-localbee">
-          <a class="project-visual project-visual--web project-visual--localbee" href="https://www.localbee.de/">
-            <span class="sr-only">Visit the localbee.de website</span>
-            <div class="web-frame" aria-hidden="true">
-              <div class="web-bar"><span></span><span></span><span></span><b>localbee.de</b></div>
-              <img src="assets/shots/localbee.jpg" alt="localbee.de homepage" width="1280" height="800" loading="lazy" decoding="async">
-            </div>
-            <span class="view-project" aria-hidden="true">Live site ↗</span>
-          </a>
-          <div class="project-info">
-            <h4 id="p-localbee"><a href="#online-ordering">localbee.de</a></h4>
-            <p>Marketing site for LocalBee, the ordering app I helped build</p>
-            <p>WordPress / Elementor / Responsive design</p>
+      <div class="card-group">
+        <div class="card-group-head"><h3 id="work-sites">Websites</h3><p class="label">2 projects / WordPress / Elementor</p></div>
+        <div class="cards">
+        <article class="card">
+          <div class="card-shot card-shot--orange"><img src="assets/shots/site-3pos.jpg" alt="3pos.de homepage" width="1502" height="791" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <div class="card-head"><h4><a href="https://www.3pos.de/">3pos.de</a></h4><span class="card-result">Live site</span></div>
+            <p>Product and marketing website for the 3POS point-of-sale platform.</p>
+            <p class="label">WordPress / Elementor / Responsive</p>
+            <span class="card-cta" aria-hidden="true">Visit the live site ↗</span>
           </div>
         </article>
+        <article class="card">
+          <div class="card-shot card-shot--honey"><img src="assets/shots/site-localbee.jpg" alt="localbee.de homepage" width="1502" height="791" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <div class="card-head"><h4><a href="https://www.localbee.de/">localbee.de</a></h4><span class="card-result">Live site</span></div>
+            <p>Marketing site for LocalBee, the ordering app I helped build.</p>
+            <p class="label">WordPress / Elementor / Responsive</p>
+            <span class="card-cta" aria-hidden="true">Visit the live site ↗</span>
+          </div>
+        </article>
+        </div>
+      </div>
+
+      <p class="work-also label">Also at 3POS: Pickup Monitor, Stock Taking, Controller, Time Tracking and five more product websites.</p>
+    </section>
+
+    <!-- Services -->
+    <section class="band band--paper" id="services" aria-labelledby="services-title">
+      <div class="split">
+        <p class="label">Services<br>Freelance and contract</p>
+        <div class="stack stack--services">
+          <div class="services-head">
+            <h2 id="services-title">What I can build for you.</h2>
+            <a class="pill pill--blue" href="mailto:izem.hsn@gmail.com?subject=Project%20enquiry">Start a project</a>
+          </div>
+          <div class="services">
+            <div class="service"><h3>Web apps</h3><p>Business apps, dashboards and admin portals in Vue or Nuxt, with TypeScript.</p><p class="label">Vue / Nuxt / TypeScript</p></div>
+            <div class="service"><h3>Mobile apps</h3><p>iOS and Android apps in React Native or Flutter, from first build to both app stores.</p><p class="label">React Native / Flutter</p></div>
+            <div class="service"><h3>Back ends and APIs</h3><p>Node.js and Express APIs with PostgreSQL, caching, tests and CI.</p><p class="label">Node.js / PostgreSQL</p></div>
+            <div class="service"><h3>Landing pages and websites</h3><p>Fast, responsive landing pages and business websites for startups and small businesses.</p><p class="label">HTML / CSS / Nuxt</p></div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Open-source and side projects -->
-    <section class="side section" id="projects" aria-labelledby="projects-title">
-      <div class="section-heading">
-        <p class="section-meta">Built on my own time<br>1 back end, 3 websites</p>
+    <section class="band band--ink" id="projects" aria-labelledby="projects-title">
+      <div class="split">
+        <p class="label">Built on my own time<br>1 back end, 3 websites</p>
         <div>
-          <h2 id="projects-title">Open-source and<br>side projects.</h2>
-          <p class="section-lede">A Node.js back end I built on my own, and websites built with plain HTML, CSS and JavaScript.</p>
+          <h2 id="projects-title">Open-source and side projects.</h2>
+          <p class="lede">A Node.js back end I built on my own, and websites built with plain HTML, CSS and JavaScript.</p>
         </div>
       </div>
 
-      <article class="project project--wide" aria-labelledby="p-xtremio">
-        <a class="project-visual project-visual--xtremio" href="work/xtremio/">
-          <span class="sr-only">How xTremio works</span>
-          <div class="xtremio-frame" aria-hidden="true">
-            <div class="xtremio-top"><b>xTremio</b><span>Stremio add-on</span></div>
-            <div class="xtremio-content">
-              <div class="xtremio-copy"><small>One install link per user</small><strong>Stateless.<br>Encrypted.<br>No database.</strong><p>Each user’s credentials are encrypted into their own install link, so the server stores nothing.</p></div>
-              <div class="xtremio-bars"><div><small>TTL</small><b>Caching</b></div><div><small>429</small><b>Rate limits</b></div><div><small>Backoff</small><b>Retries</b></div></div>
-            </div>
+      <article class="xt" aria-labelledby="p-xtremio">
+        <p class="xt-top label"><span>Stremio add-on</span><span>Open source</span></p>
+        <div class="xt-main">
+          <div class="xt-copy">
+            <h3 id="p-xtremio">xTremio</h3>
+            <p>Stateless and encrypted, with no database. Each user’s credentials live in their own install link, so one instance serves many users and stores nothing.</p>
+            <p class="xt-links"><a href="work/xtremio/">How it works</a> <a href="https://github.com/izemhsn/xTremio-stremio-addon">Source on GitHub</a></p>
           </div>
-          <span class="view-project" aria-hidden="true">How it works →</span>
-        </a>
-        <div class="project-info">
-          <h3 id="p-xtremio"><a href="work/xtremio/">xTremio</a></h3>
-          <p>Stateless, multi-user Stremio add-on</p>
-          <p>Node.js / Express 5 / Vitest / GitHub Actions</p>
-          <span>Open source</span>
-        </div>
-        <div class="xtremio-detail">
-          <p>A stateless, secure streaming add-on for Stremio, built with Node.js and Express 5. One instance serves many users. <a href="work/xtremio/">How it works</a> · <a href="https://github.com/izemhsn/xTremio-stremio-addon">Source on GitHub ↗</a></p>
-          <ul role="list">
-            <li><strong>No database needed.</strong> Each user’s credentials live in an encrypted install link.</li>
-            <li><strong>Built for unreliable upstreams.</strong> A REST API with paginated search, 30-minute TTL caching, rate limiting, and retries with backoff.</li>
-            <li><strong>750+ unit tests</strong> with Vitest, run automatically in GitHub Actions CI. 16 stars and 12 forks on GitHub.</li>
-          </ul>
+          <div class="xt-side">
+            <ol class="xt-flow" role="list" aria-label="How a request travels">
+              <li><b>Install link</b><span>credentials, encrypted</span></li>
+              <li class="xt-arrow" aria-hidden="true">→</li>
+              <li class="xt-server"><b>xTremio server</b><span>stores nothing</span></li>
+              <li class="xt-arrow" aria-hidden="true">→</li>
+              <li><b>Upstream API</b><span>cached, rate-limited, retried</span></li>
+            </ol>
+            <ul class="xt-stats" role="list">
+              <li><strong>750+</strong><span>unit tests in CI</span></li>
+              <li><strong>0</strong><span>databases</span></li>
+              <li><strong>256</strong><span>bit AES-GCM encryption</span></li>
+            </ul>
+          </div>
         </div>
       </article>
 
-      <ul class="sites" role="list">
-        <li class="site">
-          <a class="site-visual site-visual--roofer" href="https://rooferaurora.com" tabindex="-1" aria-hidden="true">
-            <span class="shot-frame"><span class="shot-bar"><i></i><i></i><i></i><b>rooferaurora.com</b></span><img src="assets/shots/rooferaurora.jpg" alt="Roofer Aurora roofing company homepage" width="1280" height="800" loading="lazy" decoding="async"></span>
-          </a>
-          <h3><a href="https://rooferaurora.com">Roofer Aurora <span aria-hidden="true">↗</span></a></h3>
-          <p>Lead-generation site for a roofing company, with a free-estimate form and photo upload, service pages and a FAQ.</p>
-        </li>
-        <li class="site">
-          <a class="site-visual site-visual--mvp" href="https://fastmvp.si" tabindex="-1" aria-hidden="true">
-            <span class="shot-frame"><span class="shot-bar"><i></i><i></i><i></i><b>fastmvp.si</b></span><img src="assets/shots/fastmvpsi.jpg" alt="Fast MVP waitlist page for an AI app builder" width="1280" height="800" loading="lazy" decoding="async"></span>
-          </a>
-          <h3><a href="https://fastmvp.si">Fast MVP <span aria-hidden="true">↗</span></a></h3>
-          <p>Waitlist page for an AI app builder, with an animated build timeline you can pause, a monthly and yearly pricing toggle and a FAQ accordion.</p>
-        </li>
-        <li class="site">
-          <a class="site-visual site-visual--saas" href="https://saasfactorystudio.com" tabindex="-1" aria-hidden="true">
-            <span class="shot-frame"><span class="shot-bar"><i></i><i></i><i></i><b>saasfactorystudio.com</b></span><img src="assets/shots/saasfactorystudio.jpg" alt="SaaS Factory software studio landing page" width="1280" height="800" loading="lazy" decoding="async"></span>
-          </a>
-          <h3><a href="https://saasfactorystudio.com">SaaS Factory <span aria-hidden="true">↗</span></a></h3>
-          <p>Landing page for a small software studio, with service pricing, a five-step process and call booking.</p>
-        </li>
-      </ul>
+      <div class="cards">
+        <article class="card">
+          <div class="card-shot card-shot--coral"><img src="assets/shots/site-roofer-aurora.jpg" alt="Roofer Aurora roofing company homepage" width="1799" height="947" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <div class="card-head"><h3><a href="https://rooferaurora.com/">Roofer Aurora <span aria-hidden="true">↗</span></a></h3><span class="card-result">Live site</span></div>
+            <p>Lead-generation site for a roofing company, with a free-estimate form and photo upload, service pages and a FAQ.</p>
+            <p class="label">HTML / CSS / JavaScript</p>
+            <span class="card-cta" aria-hidden="true">Visit the live site ↗</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-shot card-shot--sky"><img src="assets/shots/site-fast-mvp.jpg" alt="Fast MVP waitlist page for an AI app builder" width="1799" height="947" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <div class="card-head"><h3><a href="https://fastmvp.si/">Fast MVP <span aria-hidden="true">↗</span></a></h3><span class="card-result">Live site</span></div>
+            <p>Waitlist page for an AI app builder, with an animated build timeline, a monthly and yearly pricing toggle and a FAQ.</p>
+            <p class="label">HTML / CSS / JavaScript</p>
+            <span class="card-cta" aria-hidden="true">Visit the live site ↗</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-shot card-shot--putty"><img src="assets/shots/site-saas-factory.jpg" alt="SaaS Factory software studio landing page" width="1799" height="947" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <div class="card-head"><h3><a href="https://saasfactorystudio.com/">SaaS Factory <span aria-hidden="true">↗</span></a></h3><span class="card-result">Live site</span></div>
+            <p>Landing page for a small software studio, with service pricing, a five-step process and call booking.</p>
+            <p class="label">HTML / CSS / JavaScript</p>
+            <span class="card-cta" aria-hidden="true">Visit the live site ↗</span>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <!-- Skills -->
-    <section class="skills-section section" id="skills" aria-labelledby="skills-title">
-      <div class="section-heading">
-        <p class="section-meta">Since 2018</p>
-        <div>
-          <h2 id="skills-title">Vue, Nuxt and<br>React Native skills.</h2>
-          <p class="section-lede">Experienced in complex forms, state management, REST APIs, WebSockets, performance optimization, responsive design and accessibility.</p>
+    <!-- Skills: the black tags are the main ones -->
+    <section class="band band--paper" id="skills" aria-labelledby="skills-title">
+      <div class="split">
+        <p class="label">Since 2018<br>Web, mobile and back end</p>
+        <div class="stack stack--skills">
+          <h2 id="skills-title">Full-stack skills.</h2>
+          <p class="lede">Experienced in complex forms, state management, REST APIs, WebSockets, performance optimization, responsive design and accessibility.</p>
+          <div class="skills">
+            <div><h3 class="label">Languages</h3><ul class="tags" role="list"><li class="is-main">TypeScript</li><li>JavaScript</li><li>Dart</li><li>HTML5</li><li>CSS3</li><li>SQL</li></ul></div>
+            <div><h3 class="label">Front-end</h3><ul class="tags" role="list"><li class="is-main">Vue.js (2 and 3)</li><li class="is-main">Nuxt.js</li><li>Pinia</li><li>Vuex</li><li>VeeValidate</li><li>Zod</li><li>Vuetify</li><li>Tailwind CSS</li><li>Bootstrap</li></ul></div>
+            <div><h3 class="label">Back-end</h3><ul class="tags" role="list"><li class="is-main">Node.js</li><li>Express.js</li><li>PostgreSQL</li><li>MySQL</li></ul></div>
+            <div><h3 class="label">Mobile</h3><ul class="tags" role="list"><li class="is-main">React Native</li><li>Flutter</li><li>Redux</li><li>Provider</li><li>Native modules for iOS and Android</li></ul></div>
+            <div><h3 class="label">DevOps and tools</h3><ul class="tags" role="list"><li>Git</li><li>Vite</li><li>Docker</li><li>CI/CD: GitHub Actions, GitLab CI</li></ul></div>
+            <div><h3 class="label">Testing and APIs</h3><ul class="tags" role="list"><li>Vitest</li><li>RESTful APIs</li><li>WebSockets</li></ul></div>
+            <div><h3 class="label">CMS</h3><ul class="tags" role="list"><li>WordPress</li></ul></div>
+            <div><h3 class="label">Practices</h3><ul class="tags" role="list"><li>Agile/Scrum</li><li>Accessibility</li><li>Responsive design</li><li>Performance optimization</li></ul></div>
+          </div>
         </div>
       </div>
-
-      <dl class="skills">
-        <div><dt>Languages</dt><dd>TypeScript, JavaScript, Dart, HTML5, CSS3, SQL</dd></div>
-        <div><dt>Front-end</dt><dd>Vue.js (2 and 3), Nuxt.js, Pinia, Vuex, VeeValidate, Zod, Vuetify, Tailwind CSS, Bootstrap</dd></div>
-        <div><dt>Back-end</dt><dd>Node.js, Express.js, PostgreSQL, MySQL</dd></div>
-        <div><dt>Mobile</dt><dd>React Native, Flutter, Redux, Provider, native modules for iOS and Android</dd></div>
-        <div><dt>DevOps and tools</dt><dd>Git, Vite, Docker, CI/CD (GitHub Actions, GitLab CI)</dd></div>
-        <div><dt>Testing and APIs</dt><dd>Vitest, RESTful APIs, WebSockets</dd></div>
-        <div><dt>CMS</dt><dd>WordPress</dd></div>
-        <div><dt>Practices</dt><dd>Agile/Scrum, accessibility, responsive design, performance optimization</dd></div>
-      </dl>
-
-      <dl class="background">
-        <div><dt>Education</dt><dd>Specialized Technician Diploma in Software Development<span>ISTA Ifrane, Morocco, 2018–2020</span></dd></div>
-        <div><dt>Spoken languages</dt><dd>Arabic (native), English (professional)<span>French (elementary)</span></dd></div>
-      </dl>
+      <div class="skills skills--wide">
+        <div><h3 class="label">Education</h3><p>Specialized Technician Diploma in Software Development<span>ISTA Ifrane, Morocco, 2018–2020</span></p></div>
+        <div><h3 class="label">Spoken languages</h3><p>Arabic (native), English (professional)<span>French (elementary)</span></p></div>
+      </div>
     </section>
 
     <!-- Contact -->
-    <section class="contact section" id="contact" aria-labelledby="contact-title">
-      <div class="section-heading">
-        <p class="section-meta">Available now<br>Open to remote &amp; relocation</p>
-        <div>
-          <h2 id="contact-title">Hiring a full-stack developer?</h2>
-          <p class="section-lede">I’m available now for full-time, part-time or contract work. Email is the fastest way to reach me.</p>
-          <div class="contact-actions">
-            <a href="mailto:izem.hsn@gmail.com">izem.hsn@gmail.com</a>
-            <a href="assets/El_Houssaine_IZEM_Full-Stack_Developer_Resume.pdf" download>Résumé (PDF)</a>
+    <section class="band band--blue" id="contact" aria-labelledby="contact-title">
+      <div class="contact-row">
+        <div class="contact-main">
+          <div class="contact-copy">
+            <h2 id="contact-title">Hiring a full-stack developer?</h2>
+            <p class="lede">I’m available now for full-time, part-time or contract work. Email is the fastest way to reach me.</p>
           </div>
-          <dl class="hiring" aria-label="Hiring details">
-            <div><dt>Start</dt><dd>Available now, with no notice period.</dd></div>
-            <div><dt>Time zone</dt><dd>Fes, Morocco, UTC+0 (GMT) all year. I work European hours and can overlap with US East Coast mornings.</dd></div>
-            <div><dt>Contract</dt><dd>Full-time or part-time employment, or contract work as a freelancer.</dd></div>
-            <div><dt>Relocation</dt><dd>Open to relocating within Morocco, or abroad with work visa sponsorship. Remote works too.</dd></div>
+          <div class="contact-actions">
+            <a class="contact-email" href="mailto:izem.hsn@gmail.com?subject=Hiring%3A%20full-stack%20developer%20role">izem.hsn@gmail.com</a>
+            <a href="assets/El_Houssaine_IZEM_Full-Stack_Developer_Resume.pdf" download>Résumé (PDF)</a>
+            <a href="https://www.linkedin.com/in/izemhsn" rel="me">LinkedIn</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-who">
+            <p class="initials" aria-hidden="true">EI</p>
+            <div>
+              <p class="contact-name">El Houssaine Izem</p>
+              <p class="contact-role">Full-stack developer, Fes, Morocco</p>
+              <p class="contact-status label"><span class="status-dot" aria-hidden="true"></span>Available now, remote or relocation</p>
+            </div>
+          </div>
+          <dl class="contact-facts" aria-label="Hiring details">
+            <div><dt class="label">Start</dt><dd>Available now, with no notice period.</dd></div>
+            <div><dt class="label">Time zone</dt><dd>Fes, Morocco, UTC+0 all year. European hours, with US East Coast mornings.</dd></div>
+            <div><dt class="label">Contract</dt><dd>Full-time or part-time employment, or freelance contract work.</dd></div>
+            <div><dt class="label">Relocation</dt><dd>Within Morocco, or abroad with visa sponsorship. Remote works too.</dd></div>
           </dl>
         </div>
       </div>
-      <a class="contact-link" href="mailto:izem.hsn@gmail.com">
-        <span>Let’s talk</span>
-        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 54 54 10M18 10h36v36"/></svg>
-      </a>
-      <footer>
-        <p>© <span id="year">2026</span> El Houssaine Izem</p>
-        <div class="social-links">
-          <a href="https://github.com/izemhsn" rel="me">GitHub</a>
-          <a href="https://www.linkedin.com/in/izemhsn" rel="me">LinkedIn</a>
-        </div>
-        <p><span id="local-time">--:--</span> in Morocco</p>
-      </footer>
     </section>
   </main>
+
+  <footer class="page-footer label">
+    <p>© <span id="year">2026</span> El Houssaine Izem</p>
+    <p><span id="local-time">--:--</span> in Morocco</p>
+    <p class="footer-links"><a href="mailto:izem.hsn@gmail.com?subject=Hiring%3A%20full-stack%20developer%20role">Email</a> <a href="https://github.com/izemhsn" rel="me">GitHub</a> <a href="https://www.linkedin.com/in/izemhsn" rel="me">LinkedIn</a></p>
+  </footer>
 </body>
 </html>
