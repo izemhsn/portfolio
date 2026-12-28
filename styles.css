@@ -77,6 +77,10 @@ img { display: block; max-width: 100%; height: auto; }
 ::selection { color: var(--blue); background: var(--paper); }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 #main:focus { outline: none; }
+/* Each page has a one-line <style> that skips the layout of #main. The Netlify badge script
+   often runs before this file arrives and forces a layout; without that line the browser
+   would lay out the whole unstyled page for nothing. This turns #main back on. */
+#main { content-visibility: visible; }
 
 .sr-only {
   position: absolute;
