@@ -368,12 +368,11 @@ h2 + .lede { margin-top: 24px; }
 .stack--services { gap: 28px; }
 .services-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; }
 .services-head h2 { flex: 1 1 520px; min-width: 0; }
-.services { border-bottom: 1px solid #b9b6ac; }
-.service { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 32px; padding: 11px 0; border-top: 1px solid #b9b6ac; }
+.service { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: clamp(18px, 1.7vw, 32px) 0; border-top: 1px solid #b9b6ac; }
 .service > * { min-width: 0; }
-.service h3 { flex: 1 1 220px; font-size: 24px; font-weight: 500; line-height: 1.15; letter-spacing: -.025em; }
-.service p { flex: 2 1 360px; color: #2a2a28; font-size: 16px; line-height: 1.5; }
-.service .label { flex: 0 1 190px; color: #55554f; font-size: 12px; line-height: 1.6; }
+.service h3 { flex: 1 1 8.4em; font-size: clamp(26px, 2.4vw, 42px); font-weight: 500; line-height: 1.15; letter-spacing: -.025em; }
+.service p { flex: 2 1 340px; color: #2a2a28; font-size: clamp(18px, 1.35vw, 23px); line-height: 1.5; }
+.service .label { flex: 0 1 15.6em; color: #55554f; font-size: clamp(13px, .95vw, 16px); line-height: 1.6; }
 
 /* --- xTremio ------------------------------------------------- */
 .xt { display: flex; flex-direction: column; gap: 22px; margin: 28px 0; padding: clamp(24px, 3vw, 44px); background: var(--violet); }
@@ -385,23 +384,22 @@ h2 + .lede { margin-top: 24px; }
 .xt-copy .xt-links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 17px; font-weight: 600; }
 .xt-links a { text-decoration: underline; text-underline-offset: 4px; }
 .xt-links a:hover { opacity: .85; }
-.xt-side { display: flex; flex: 1.25 1 460px; flex-direction: column; gap: 24px; min-width: 0; }
-.xt-flow { display: flex; align-items: stretch; justify-content: space-between; gap: 10px; margin: 0; font-size: 15px; }
+.xt-side { display: flex; flex: 2.4 1 460px; flex-direction: column; gap: 24px; min-width: 0; }
+.xt-flow { display: flex; align-items: stretch; gap: 8px; margin: 0; font-size: 15px; }
 ol.xt-flow { padding: 0; list-style: none; }
-.xt-flow li { min-width: 0; width: 177px; padding: 12px 14px; border: 1px solid rgba(244, 243, 239, .6); }
+.xt-flow li { flex: 1 1 0; min-width: 0; padding: 12px; border: 1px solid rgba(244, 243, 239, .6); }
 .xt-flow b { display: block; font-weight: 600; }
 .xt-flow span { display: block; color: rgba(244, 243, 239, .85); }
-.xt-flow li:last-child { width: 211px; }
-.xt-flow .xt-server { width: 132px; border: 0; color: var(--ink); background: var(--lime); }
+.xt-flow .xt-server { border-color: var(--lime); color: var(--ink); background: var(--lime); }
 .xt-flow .xt-server span { color: inherit; }
-.xt-flow .xt-arrow { align-self: center; width: auto; padding: 0; border: 0; font-size: 22px; }
+.xt-flow .xt-arrow { flex: none; align-self: center; padding: 0; border: 0; font-size: 22px; }
 .xt-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .xt-stats li { padding-top: 10px; border-top: 1px solid rgba(244, 243, 239, .6); }
 .xt-stats strong { display: block; font-size: 36px; font-weight: 400; letter-spacing: -.03em; }
 .xt-stats span { display: block; color: rgba(244, 243, 239, .85); font-size: 14px; }
 @media (max-width: 700px) {
   .xt-flow { flex-direction: column; }
-  .xt-flow li, .xt-flow li:last-child, .xt-flow .xt-server { width: auto; }
+  .xt-flow li { flex: none; }
   .xt-flow .xt-arrow { display: none; }
 }
 
