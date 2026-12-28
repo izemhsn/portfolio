@@ -318,11 +318,9 @@ h2 + .lede { margin-top: 24px; }
 /* The whole card is clickable: the name is the link, and its ::after covers the card. */
 .card { position: relative; display: flex; flex: 1 1 340px; flex-direction: column; min-width: 0; padding-top: 20px; border-top: 1px solid var(--line-strong); transition: opacity 200ms; }
 .card:hover { opacity: .85; }
-/* 248px at the design's 1440px width, then growing with the page so wide screens
-   don't cut the pictures down to a strip. */
-.card-shot { position: relative; height: clamp(248px, 17.2vw, 400px); overflow: hidden; }
+/* Same shape as the pictures (all 19:10), so they show in full at every card width. */
+.card-shot { position: relative; aspect-ratio: 19 / 10; overflow: hidden; }
 .card-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
-#projects .card-shot img, .card--wide .card-shot img { object-position: center; }
 .card-shot--sky { background: var(--sky); }
 .card-shot--putty { background: var(--putty); }
 .card-shot--pink { background: var(--pink); }
@@ -344,19 +342,23 @@ h2 + .lede { margin-top: 24px; }
 @container (max-width: 1827px) {
   .card { flex-basis: max(340px, (100% - 96px) / 4 + 1px); }
 }
+/* Three in a row (3 × 340px and the gaps) makes these cards small, so their pictures get
+   a taller box. It trims only the plain background at the sides, never the screen. */
+@container (min-width: 1084px) and (max-width: 1827px) {
+  .card--wide ~ .card:nth-child(-n + 4) .card-shot { aspect-ratio: 3 / 2; }
+}
 .card-result { color: var(--lime); font-size: 16px; font-weight: 600; }
 .card-body > p:not(.label) { max-width: 46ch; color: rgba(244, 243, 239, .85); font-size: 16px; }
 .card-body > .label { margin-top: 4px; color: rgba(244, 243, 239, .8); }
 .card-cta { align-self: start; margin-top: 6px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 /* Kitchen Monitor leads the list at full width, picture beside text. */
 .card--wide { flex: 1 1 100%; flex-flow: row wrap; align-items: center; }
-.card--wide .card-shot { flex: 1.3 1 420px; min-width: 0; height: clamp(330px, 22.9vw, 540px); }
+.card--wide .card-shot { flex: 1.3 1 420px; min-width: 0; }
 .card--wide .card-body { flex: 1 1 336px; padding: 4px 0 0 36px; }
 .card--wide .card-head h4 { font-size: 40px; }
 /* Once the text drops below the picture, it lines up with the other cards. */
 @media (max-width: 807px) {
   .card--wide .card-shot, .card--wide .card-body { flex-basis: 100%; }
-  .card--wide .card-shot { height: 248px; }
   .card--wide .card-body { padding: 16px 0 0; }
   .card--wide .card-head h4 { font-size: 28px; }
 }
@@ -442,7 +444,6 @@ ol.xt-flow { padding: 0; list-style: none; }
 
 /* --- Case studies (/work/…) ----------------------------------- */
 .case-shot { padding-block: 80px; }
-.case-shot .card-shot { height: clamp(320px, 42vw, 560px); }
 .page h2.case-title { font-size: clamp(40px, 5vw, 72px); }
 .case-title + .lede { max-width: 56ch; margin-top: 0; }
 .page h2.case-subtitle { margin: 16px 0 -16px; font-size: 32px; font-weight: 500; line-height: 1.55; letter-spacing: -.03em; }
