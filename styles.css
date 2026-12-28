@@ -539,7 +539,10 @@ ol.xt-flow { padding: 0; list-style: none; }
 .contact-facts > div:last-child { padding-bottom: 0; }
 .contact-facts dt { color: #55554f; line-height: 1.8; }
 .contact-facts dd { color: #2e2e2a; font-size: 15px; line-height: 1.45; }
-.page-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 28px var(--page-pad); background: var(--ink); }
+/* The extra space keeps the footer links clear of the "Powered by Netlify" badge, which
+   sits in the bottom right corner (190px wide and 56px tall with its margins). */
+.page-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 28px var(--page-pad) 76px; background: var(--ink); }
+@media (min-width: 900px) { .page-footer { padding-right: 214px; padding-bottom: 28px; } }
 .footer-links { display: flex; gap: 22px; }
 .page-footer a { text-decoration: underline; }
 .page-footer a:hover { opacity: .85; }
