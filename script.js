@@ -1,5 +1,11 @@
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// On a reload or a return, the browser goes back to the old scroll position, which
+// needs every section laid out (see content-visibility in styles.css).
+if (performance.getEntriesByType('navigation')[0]?.type !== 'navigate') {
+  document.documentElement.classList.add('is-restored');
+}
+
 /* ------------------------------------------------------------
    Mobile menu
    ------------------------------------------------------------ */
