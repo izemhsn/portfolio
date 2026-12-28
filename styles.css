@@ -227,6 +227,21 @@ h2 + .lede { margin-top: 24px; }
 .intro-bottom { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line-strong); }
 .intro-bottom > p { max-width: 46ch; font-size: 20px; }
 
+/* Homepage: the browser skips the layout of a section until it is near the screen, so
+   the page responds sooner on phones. The sizes are rough heights to use until then.
+   Off when the address points at a section (/#services) or script.js sees a reload or a
+   return to the page: both need the real heights to land in the right place. */
+@media screen {
+  .intro ~ .band { contain-intrinsic-size: auto 1200px; }
+  .intro ~ #work { contain-intrinsic-size: auto 5300px; }
+  .intro ~ :is(#projects, #skills) { contain-intrinsic-size: auto 2400px; }
+  html:not(.is-restored, :has(:target)) .intro ~ .band { content-visibility: auto; }
+}
+@media screen and (min-width: 780px) {
+  .intro ~ #work { contain-intrinsic-size: auto 3700px; }
+  .intro ~ :is(#projects, #skills) { contain-intrinsic-size: auto 1200px; }
+}
+
 /* 404: fills the screen above the 75px footer; the headline also shrinks on short screens */
 .intro--missing { display: flex; flex-direction: column; min-height: calc(100svh - 75px); }
 .intro--missing .intro-title { display: block; flex: none; align-self: start; padding-block: 32px; font-size: clamp(52px, min(16vw, 18svh), 200px); font-weight: 400; }
