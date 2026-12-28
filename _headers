@@ -9,7 +9,8 @@
   # Three parts are only for the "Powered by Netlify" badge, which Netlify adds on the
   # free plan: the sha256 in script-src (its exact inline script), style-src-elem (its
   # inline <style>, which changes with the screen size, so a hash can't cover it) and
-  # app.netlify.com in form-action (its form). If the badge disappears and the console
+  # app.netlify.com in form-action (its form). The site's own one-line <style>
+  # in each page also needs that style-src-elem. If the badge disappears and the console
   # shows a blocked inline script, Netlify changed it: copy the new hash from the error.
   Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='; style-src 'self'; style-src-elem 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://ingesteer.services-prod.nsvcs.net; object-src 'none'; base-uri 'self'; form-action 'self' https://app.netlify.com; frame-ancestors 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
